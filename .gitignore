@@ -1,0 +1,8 @@
+/out/
+*.iso
+*.zip
+*.exe
+*.xbe
+*.part
+*.log
+*.bak
