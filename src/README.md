@@ -4,7 +4,7 @@ Windows 64비트와 .NET Framework 4.8 환경에서 `src` 폴더의 `build.cmd`�
 
 - `Patcher.cs`는 Windows Forms 사용자 인터페이스와 명령행 진입점입니다.
 - `Engine.cs`는 Xbox 디스크의 파일 목록을 읽고 입력과 결과를 검증합니다.
-- `patch.gz`는 v0.85 전용 파일별 변경 데이터와 출력 디렉터리 정보입니다. 컴파일할 때 EXE 리소스로 들어갑니다.
+- `patch.gz`는 v0.9 전용 파일별 변경 데이터와 출력 디렉터리 정보입니다. 일반판과 Live판에 적용할 오른쪽 스틱 카메라 변경분을 모두 포함합니다. 컴파일할 때 EXE 리소스로 들어갑니다.
 
 ## 명령행
 
@@ -12,7 +12,7 @@ PowerShell에서 저장소 루트를 기준으로 실행하는 예시입니다.
 
 ```powershell
 .\src\build.cmd
-$proc = Start-Process -FilePath '.\out\PSO-XBOX-KR-v0.85.exe' -ArgumentList '--patch "D:\PSO\Japan.iso" "D:\PSO\PSO_KR-v0.85.iso"' -Wait -PassThru
+$proc = Start-Process -FilePath '.\out\PSO-XBOX-KR-v0.9.exe' -ArgumentList '--patch "D:\PSO\Japan.iso" "D:\PSO\PSO_KR-v0.9.iso"' -Wait -PassThru
 $proc.ExitCode
 ```
 

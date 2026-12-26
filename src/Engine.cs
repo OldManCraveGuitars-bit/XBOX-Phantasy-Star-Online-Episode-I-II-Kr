@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -70,7 +70,7 @@ namespace PSOKR {
 
     static class Patch {
         const string TuPath="TDATA/4d53004a/$u/default.xbe";
-        const string BadTu="지원하는 판스온 업데이트가 없습니다. 이전 한글 업데이트 ZIP(v017~v025) 또는 호환되는 0x101 백업을 확인하세요.";
+        const string BadTu="지원하는 판스온 업데이트가 없습니다. 한글 업데이트 ZIP(v017~v025, v0.85, v0.9) 또는 호환되는 0x101 백업을 확인하세요.";
         const string BadData="패치 데이터가 손상되었습니다. 배포 파일을 다시 받아 주세요.";
         static readonly byte[] Zero=new byte[65536];
         internal static byte[] ReadExactly(Stream s,int count){
@@ -128,7 +128,7 @@ namespace PSOKR {
         }
         static void Add(ZipArchive z,string name,byte[] data) {
             var entry=z.CreateEntry(name,CompressionLevel.Optimal);
-            entry.LastWriteTime=new DateTimeOffset(2026,12,22,0,0,0,TimeSpan.Zero);
+            entry.LastWriteTime=new DateTimeOffset(2026,12,26,0,0,0,TimeSpan.Zero);
             using(var s=entry.Open()) s.Write(data,0,data.Length);
         }
         static void MakeUpdate(Stream dest,byte[] data) {
@@ -143,7 +143,7 @@ namespace PSOKR {
             using(var sha=SHA256.Create())
             using(var resource=Assembly.GetExecutingAssembly().GetManifestResourceStream("patch.gz"))
             using(var r=new BinaryReader(new GZipStream(resource,CompressionMode.Decompress))) {
-                if(Encoding.ASCII.GetString(r.ReadBytes(8))!="PSOKR085") throw new InvalidDataException(BadData);
+                if(Encoding.ASCII.GetString(r.ReadBytes(8))!="PSOKR090") throw new InvalidDataException(BadData);
                 var expectedStd=r.ReadBytes(32); var expectedLive=r.ReadBytes(32); var expectedXbe=r.ReadBytes(32);
                 byte[] seed=null, targetXbe=null;
                 var source=live ? ReadUpdate(update):null;
