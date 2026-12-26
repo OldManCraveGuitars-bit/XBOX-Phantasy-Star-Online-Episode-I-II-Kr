@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 namespace PSOKR {
-    // All file names in a disc are lookup keys only. No disc or ZIP paths are extracted.
+    // Disc paths serve as lookup keys only. No entries are extracted to the host.
     sealed class Disc {
         struct Entry { public long Offset; public uint Length; }
         readonly Dictionary<string, Entry> entries = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
@@ -70,7 +70,6 @@ namespace PSOKR {
 
     static class Patch {
         const string TuPath="TDATA/4d53004a/$u/default.xbe";
-        const string BadTu="지원하는 판스온 업데이트가 없습니다. 한글 업데이트 ZIP(v017~v025, v0.85, v0.9) 또는 호환되는 0x101 백업을 확인하세요.";
         const string BadData="패치 데이터가 손상되었습니다. 배포 파일을 다시 받아 주세요.";
         static readonly byte[] Zero=new byte[65536];
         internal static byte[] ReadExactly(Stream s,int count){
@@ -108,53 +107,44 @@ namespace PSOKR {
                 return data;
             }
         }
-        static byte[] ReadUpdate(string input) {
-            using(var f=File.OpenRead(input)) {
-                if(input.EndsWith(".xbe",StringComparison.OrdinalIgnoreCase)) {
-                    if(f.Length>9*1024*1024) throw new InvalidDataException(BadTu);
-                    return ReadExactly(f,(int)f.Length);
-                }
-                using(var zip=new ZipArchive(f,ZipArchiveMode.Read)) {
-                    foreach(var entry in zip.Entries) {
-                        string name=entry.FullName.Replace('\\','/').TrimStart('/');
-                        if(!(name.Equals(TuPath,StringComparison.OrdinalIgnoreCase) ||
-                             name.Equals("hdd/Partition1/"+TuPath,StringComparison.OrdinalIgnoreCase))) continue;
-                        if(entry.Length>9*1024*1024) throw new InvalidDataException(BadTu);
-                        using(Stream s=entry.Open()) return ReadExactly(s,(int)entry.Length);
-                    }
-                }
-            }
-            throw new InvalidDataException(BadTu);
-        }
         static void Add(ZipArchive z,string name,byte[] data) {
             var entry=z.CreateEntry(name,CompressionLevel.Optimal);
             entry.LastWriteTime=new DateTimeOffset(2026,12,26,0,0,0,TimeSpan.Zero);
             using(var s=entry.Open()) s.Write(data,0,data.Length);
         }
+        const string Properties="format=1\nkind=saves\nstates=false\ncaches=false\ncreated=0\n";
         static void MakeUpdate(Stream dest,byte[] data) {
             using(var z=new ZipArchive(dest,ZipArchiveMode.Create,true)) {
-                Add(z,"hakuX.properties",Encoding.ASCII.GetBytes("format=1\nkind=saves\nstates=false\ncaches=false\ncreated=0\n"));
+                Add(z,"hakuX.properties",Encoding.ASCII.GetBytes(Properties));
                 Add(z,TuPath,data);
             }
         }
-        static byte[] Build(FileStream original, FileStream output, string update, Action<int,string> report) {
-            bool live=!String.IsNullOrEmpty(update);
+        static void VerifyEntry(ZipArchive zip,string name,byte[] expected) {
+            var entry=zip.GetEntry(name);
+            if(entry==null || entry.Length!=expected.Length) throw new InvalidDataException(BadData);
+            using(var stream=entry.Open()) {
+                if(!expected.SequenceEqual(ReadExactly(stream,expected.Length)) || stream.ReadByte()!=-1)
+                    throw new InvalidDataException("업데이트 ZIP을 확인할 수 없습니다. 저장 공간을 확인하세요.");
+            }
+        }
+        static void VerifyUpdate(Stream input,byte[] xbe) {
+            input.Position=0;
+            using(var zip=new ZipArchive(input,ZipArchiveMode.Read,true)) {
+                if(zip.Entries.Count!=2) throw new InvalidDataException(BadData);
+                VerifyEntry(zip,"hakuX.properties",Encoding.ASCII.GetBytes(Properties));
+                VerifyEntry(zip,TuPath,xbe);
+            }
+        }
+        static byte[] Build(FileStream original, FileStream output, Action<int,string> report) {
             var disc=new Disc(original);
             using(var sha=SHA256.Create())
             using(var resource=Assembly.GetExecutingAssembly().GetManifestResourceStream("patch.gz"))
             using(var r=new BinaryReader(new GZipStream(resource,CompressionMode.Decompress))) {
-                if(Encoding.ASCII.GetString(r.ReadBytes(8))!="PSOKR090") throw new InvalidDataException(BadData);
-                var expectedStd=r.ReadBytes(32); var expectedLive=r.ReadBytes(32); var expectedXbe=r.ReadBytes(32);
-                byte[] seed=null, targetXbe=null;
-                var source=live ? ReadUpdate(update):null;
-                var digest=live ? sha.ComputeHash(source):null;
-                int versions=r.ReadInt32();
-                for(int i=0;i<versions;i++) {
-                    int size=r.ReadInt32(); var hash=r.ReadBytes(32); var d=Blob(r);
-                    if(live && size==source.Length && hash.SequenceEqual(digest)) seed=Apply(source,d);
-                }
-                if(live && seed==null) throw new InvalidDataException(BadTu);
-                byte[] a=Blob(r), b=Blob(r), header=live?b:a;
+                if(Encoding.ASCII.GetString(r.ReadBytes(8))!="PSOKR091") throw new InvalidDataException(BadData);
+                var expectedIso=r.ReadBytes(32);
+                var expectedXbe=r.ReadBytes(32);
+                byte[] targetXbe=null;
+                var header=Blob(r);
                 output.Write(header,0,header.Length);
                 int count=r.ReadInt32();
                 if(count!=2243) throw new InvalidDataException(BadData);
@@ -170,14 +160,11 @@ namespace PSOKR {
                     var data=disc.Get(name,length);
                     if(!expected.SequenceEqual(sha.ComputeHash(data)))
                         throw new InvalidDataException("일본판 원본과 내용이 다릅니다. 원본 ISO의 해시를 확인하세요.\n"+name);
-                    var delta=Blob(r);
+                    // Both outputs share the same executable derived from the verified disc.
+                    data=Apply(data,Blob(r));
                     if(name=="default.xbe") {
-                        var liveDelta=Blob(r);
-                        if(live) { data=seed; delta=liveDelta; }
-                    }
-                    data=Apply(data,delta);
-                    if(live && name=="default.xbe"){
-                        if(!expectedXbe.SequenceEqual(sha.ComputeHash(data))) throw new InvalidDataException(BadData);
+                        if(targetXbe!=null || !expectedXbe.SequenceEqual(sha.ComputeHash(data)))
+                            throw new InvalidDataException(BadData);
                         targetXbe=data;
                     }
                     output.Write(data,0,data.Length);
@@ -186,42 +173,45 @@ namespace PSOKR {
                 output.Write(Zero,0,(int)(-output.Position&65535L));
                 output.Flush(true); output.Position=0;
                 report(91,"완성된 ISO의 SHA-256을 확인하고 있습니다.");
-                if(!(live?expectedLive:expectedStd).SequenceEqual(sha.ComputeHash(output)) || (live && targetXbe==null))
+                if(targetXbe==null || !expectedIso.SequenceEqual(sha.ComputeHash(output)))
                     throw new InvalidDataException("결과 해시가 일치하지 않아 저장을 중단했습니다.");
                 return targetXbe;
             }
         }
-        public static void Run(string source,string dest,string update,Action<int,string> report) {
-            bool live=!String.IsNullOrEmpty(update);
+        public static void Run(string source,string dest,Action<int,string> report) {
             if(!File.Exists(source)) throw new IOException("일본판 원본 ISO 파일을 선택하세요.");
-            if(live && !File.Exists(update)) throw new IOException("기존 업데이트 경로를 확인하세요.");
-            if(!dest.EndsWith(".iso",StringComparison.OrdinalIgnoreCase)) throw new IOException("출력 파일 이름은 .iso로 끝나야 합니다.");
+            if(!dest.EndsWith(".iso",StringComparison.OrdinalIgnoreCase))
+                throw new IOException("출력 파일 이름은 .iso로 끝나야 합니다.");
             dest=Path.GetFullPath(dest);
             string zip=Path.ChangeExtension(dest,".zip");
-            if(File.Exists(dest) || (live && File.Exists(zip))) throw new IOException("같은 이름의 결과 파일이 있습니다. 다른 이름이나 빈 폴더를 지정하세요.");
+            foreach(string path in new[]{dest,zip}) {
+                if(File.Exists(path) || Directory.Exists(path))
+                    throw new IOException("같은 이름의 파일이나 폴더가 있습니다. 새 이름이나 다른 폴더를 선택하세요.\n"+path);
+            }
             string tmp=dest+"."+Guid.NewGuid().ToString("N")+".part", ztmp=tmp+".zip";
             bool made=false,madeZip=false;
             try {
-                report(0,"디스크 구성과 업데이트 판본을 확인하고 있습니다.");
+                report(0,"일본판 원본 디스크를 확인하고 있습니다.");
                 byte[] xbe;
                 using(var original=File.OpenRead(source))
                 using(var output=new FileStream(tmp,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,1<<20)) {
                     made=true;
-                    xbe=Build(original,output,update,report);
+                    xbe=Build(original,output,report);
                 }
-                if(live) {
-                    report(98,"hakuX용 업데이트 ZIP을 만들고 있습니다.");
-                    using(var zs=File.Open(ztmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
-                        madeZip=true;
-                        MakeUpdate(zs,xbe);
-                    }
+                report(97,"hakuX용 업데이트 ZIP을 만들고 있습니다.");
+                using(var zs=File.Open(ztmp,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None)) {
+                    madeZip=true;
+                    MakeUpdate(zs,xbe);
+                    zs.Flush(true);
+                    report(99,"ISO와 ZIP의 실행 파일이 같은지 확인하고 있습니다.");
+                    VerifyUpdate(zs,xbe);
                 }
                 File.Move(tmp,dest); made=false;
-                if(live){
-                    try { File.Move(ztmp,zip); madeZip=false; }
-                    catch(IOException err){throw new IOException("ISO는 완성했지만 ZIP을 저장할 수 없습니다. 다른 이름으로 다시 만드세요.",err);}
+                try { File.Move(ztmp,zip); madeZip=false; }
+                catch(IOException err) {
+                    throw new IOException("ISO는 완성했지만 ZIP을 저장할 수 없습니다. 다른 이름으로 다시 만드세요.",err);
                 }
-                report(100,live?"ISO 및 업데이트 ZIP 제작 완료  ·  SHA-256 일치":"ISO 제작 완료  ·  SHA-256 일치");
+                report(100,"한글판 ISO와 업데이트 ZIP을 만들고 검증했습니다.");
             } finally {
                 if(made) File.Delete(tmp);
                 if(madeZip) File.Delete(ztmp);

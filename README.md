@@ -1,71 +1,74 @@
 ![판타시스타 온라인 에피소드 I & II 한글 타이틀](docs/screenshots/title.png)
 
-# 판타시스타 온라인 에피소드 I & II 한글패치 v0.9
+# 판타시스타 온라인 에피소드 I & II 한글패치 v0.9.1
 
 **Phantasy Star Online Episode I & II** · Xbox 일본판 · Windows 64비트용 비공식 패처
 
+**일본판 원본 ISO 하나만 선택하면 한글판 ISO와 hakuX용 업데이트 ZIP이 함께 생성됩니다.** 기존 업데이트 ZIP이나 XBE, 하드디스크 백업은 입력에 필요하지 않습니다.
+
+**[Windows 패처와 한국어 설명서 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.9.1/PSO-XBOX-KR-v0.9.1.zip)** · [EXE만 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.9.1/PSO-XBOX-KR-v0.9.1.exe) · [해시 확인](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.9.1/SHA256SUMS.txt)
+
 > [!IMPORTANT]
-> **Xbox 본체 또는 에뮬레이터의 시스템 언어를 반드시 일본어(日本語 / Japanese)로 설정하세요.**  
-> 게임 안에서 언어를 선택할 수 있다면 여기서도 일본어를 고르세요. 한글패치는 일본어 데이터에 적용됩니다. 설정을 바꾼 뒤 게임을 완전히 종료하고 새 ISO로 시작하세요.
+> Xbox 본체 또는 에뮬레이터의 시스템 언어를 **일본어(日本語 / Japanese)**로 설정하세요. 게임 안에서 언어를 선택할 수 있다면 일본어를 고르세요. 한글패치는 일본어 데이터에 적용됩니다.
 
-**[한글패치 v0.9 다운로드 (ZIP)](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.9/PSO-XBOX-KR-v0.9.zip)**　·　[EXE만 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.9/PSO-XBOX-KR-v0.9.exe)　·　[릴리스 전체 보기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/tag/v0.9)
+## PC에서 한글판 만들기
 
-원본 게임, Live 업데이트, DLC, 계정과 세이브는 배포본에 포함하지 않습니다. 패처는 PC에서 파일을 처리하며 원본을 그대로 둡니다.
+1. Windows 64비트 PC에서 **`PSO-XBOX-KR-v0.9.1.zip`**을 새 폴더에 풀고 `PSO-XBOX-KR-v0.9.1.exe`를 실행합니다. 저장할 드라이브에 2GB 이상 여유 공간을 확보하세요.
+2. **01 일본판 원본 ISO**에서 본인이 보유한 `Phantasy Star Online Episode I & II (Japan) (En,Ja,Fr,De,Es)` 원본을 선택합니다. 이전 한글판 ISO는 원본으로 사용할 수 없습니다.
+3. **02 한글판 저장 위치**에서 폴더와 이름을 확인하고 **한글판 만들기**를 누릅니다. 패처가 두 파일을 만들고 검증할 때까지 기다리세요. 같은 이름의 ISO나 ZIP이 있으면 다른 이름을 지정하세요.
 
-## v0.9에서 달라진 점
+| 생성된 파일 | 용도 |
+| --- | --- |
+| `PSO_KR-v0.9.1.iso` | 게임 목록에서 실행할 한글판입니다. 오른쪽 스틱 카메라가 포함됩니다. |
+| `PSO_KR-v0.9.1.zip` | hakuX에 이미 설치된 판스온 Live 업데이트에도 같은 실행 파일을 적용합니다. 압축을 풀지 마세요. |
 
-**오른쪽 아날로그 스틱으로 카메라를 돌릴 수 있습니다.** 왼쪽 스틱으로만 이동할 때는 기존처럼 카메라가 캐릭터를 따라갑니다. 일반판과 Live 업데이트판에 모두 적용됩니다.
+저장할 때 ISO 이름을 바꾸면 ZIP에도 같은 이름을 사용합니다. 원본 파일은 그대로 보존됩니다.
+
+![Windows 패처 화면](docs/screenshots/patcher.png)
+
+## 노바와 hakuX에서 실행하기
+
+먼저 게임 안에서 저장하고 접속을 종료한 뒤 게임을 완전히 닫으세요. 기존 ISO, 업데이트 ZIP과 세이브를 백업해 두세요.
+
+- **판스온 Live 업데이트가 설치되어 있지 않다면** 새 ISO만 기기에 복사해서 실행하세요. 생성된 ZIP은 나중에 필요할 때 사용할 수 있도록 보관하세요.
+- **이미 설치되어 있다면** ISO와 함께 새 ZIP도 기기로 복사하고 아래 순서로 한 번 가져오세요. 기존 한글 업데이트 ZIP을 가져온 적이 있으면 이 경우에 해당합니다.
+
+### hakuX 통합판에서 업데이트 ZIP 가져오기
+
+**Settings → Console → Xbox hard disk → Game saves → + Import saves**
+
+1. 게임을 실행할 hakuX의 게임 목록 오른쪽 위 **톱니바퀴(Settings)**를 누릅니다.
+2. **Console** 구역에서 **Xbox hard disk**를 열고 **Game saves**까지 내려가 **+ Import saves**를 누릅니다. **Restore a backup**은 전체 복원용입니다.
+3. 패처가 ISO 옆에 만든 **`PSO_KR-v0.9.1.zip`**을 선택합니다. GitHub에서 받은 `PSO-XBOX-KR-v0.9.1.zip`은 PC용입니다.
+4. **Import saves?** 창에서 판스온(`4D53004A`) 파일 **1개**를 확인하고 **Import**를 누릅니다. 다른 게임이나 여러 파일이 보이면 취소하세요.
+5. 게임 목록에서 새 ISO를 실행하고 게임 안에서 기존 캐릭터를 불러오세요. 예전 실행 상태를 복원하면 이전 코드가 계속 실행될 수 있습니다.
+
+### ISO만 바꿨는데 카메라가 움직이지 않는 경우
+
+hakuX는 디스크와 버전이 같거나 더 높은 게임 업데이트가 설치되어 있으면 하드디스크의 실행 파일을 먼저 실행합니다. 예전 업데이트에서도 한글이 표시되므로 타이틀 화면만으로는 구별하기 어렵습니다. 위 절차로 새 ZIP을 가져온 다음 게임을 새로 시작하세요. 이후 온라인 접속 등으로 다른 업데이트가 설치되면 보관한 ZIP을 다시 적용할 수 있습니다.
+
+이 ZIP에는 `hakuX.properties`와 `TDATA/4d53004a/$u/default.xbe`만 들어 있습니다. 계정, 캐릭터 세이브, 다운로드 퀘스트를 포함하지 않습니다. 이전 버전으로 돌아가려면 백업한 ISO와 해당 버전의 업데이트를 함께 사용하세요.
+
+## 오른쪽 아날로그 카메라
 
 | 조작 | 동작 |
 | --- | --- |
-| 왼쪽 스틱 | 캐릭터 이동과 기존 카메라 자동 추적 |
-| 오른쪽 스틱 좌우 | 캐릭터 주위를 회전합니다. 많이 기울일수록 빨리 돕니다. |
-| 오른쪽 스틱 상하 | 위아래를 살펴봅니다. 놓으면 원래 높이로 돌아갑니다. |
-| LT | 카메라를 캐릭터 뒤로 맞춥니다. 트리거를 바꾼 설정에서는 RT를 사용하세요. |
+| 왼쪽 스틱 | 캐릭터가 이동하고 기존 자동 카메라가 따라옵니다. |
+| 오른쪽 스틱 좌우 | 카메라가 캐릭터 주위를 회전합니다. 많이 기울일수록 빨리 돕니다. |
+| 오른쪽 스틱 상하 | 위아래를 살펴봅니다. 놓으면 원래 높이로 돌아옵니다. |
+| LT | 시점을 캐릭터 뒤로 맞춥니다. 트리거를 서로 바꿨다면 RT를 사용하세요. |
 
-이동하면서 시점을 돌릴 때는 수동 회전이 우선하며, 스틱을 놓으면 다음 프레임부터 원래 자동 추적을 따릅니다. 스틱 중심에서 약 20%까지는 작은 쏠림을 무시합니다. 일반 단일 화면용이며 메뉴와 채팅 창, 분할 화면, 특수 시점에서는 기존 조작을 유지합니다. [테스트 범위](docs/verification.md)
+이동 중 오른쪽 스틱을 놓으면 다음 프레임부터 원래 자동 추적을 따릅니다. 중심에서 약 20%까지는 작은 쏠림을 무시합니다. 일반 단일 화면용입니다. 메뉴와 채팅 창, 분할 화면, 특수 시점에서는 기존 조작을 유지합니다. 마을에서 메뉴를 닫고 트리거를 놓은 채 오른쪽 스틱을 좌우로 기울여 동작을 확인하세요.
 
-> [!NOTE]
-> **v0.85에서 업데이트하는 경우** 일본판 원본 ISO로 새로 만드세요. Live 업데이트를 사용 중이면 두 번째 칸에 이전 `PSO_KR-v0.85.zip`을 지정하고 완성된 `PSO_KR-v0.9.zip`을 hakuX에 가져오세요. 기존 캐릭터를 그대로 사용할 수 있습니다.
+## v0.9.1 변경 사항
 
-## 내 경우에는 어떤 파일이 필요한가요?
-
-| 현재 상태 | 패처의 ‘기존 Live 업데이트’ 칸 | 생성되는 파일 |
-| --- | --- | --- |
-| 이 게임의 Live 업데이트를 설치한 적이 없음 | 비워 두기 | 한글판 ISO 하나 |
-| 이전 한글 업데이트 v017~v025 또는 v0.85 사용 중 | 해당 버전의 업데이트 ZIP 선택 | 한글판 ISO와 hakuX용 업데이트 ZIP |
-| 호환되는 0x101 업데이트가 설치되어 있음 | 본인의 hakuX 전체 백업 ZIP 또는 해당 업데이트 XBE 선택 | 한글판 ISO와 hakuX용 업데이트 ZIP |
-
-**ISO만 바꿨는데 카메라가 움직이지 않나요?** hakuX는 같은 게임의 Live 업데이트 버전이 디스크와 같거나 더 높으면 하드디스크에 설치된 실행 파일을 먼저 사용합니다. 이전 업데이트가 설치돼 있다면 ISO를 바꿔도 예전 코드가 실행될 수 있습니다. 아래 절차에 따라 패처가 만든 새 ZIP도 한 번 가져오세요.
-
-기준은 **PSO 게임 업데이트 설치 여부**입니다. 온라인 계정만 만들었거나 대시보드만 업데이트했다면 그 자체로 게임 업데이트 파일이 필요한 것은 아닙니다. 패처는 지원하는 업데이트의 크기와 SHA-256을 검사합니다. 0x101 버전 중 기존 v016 환경에서 확보한 판본으로 검증했습니다.
-
-## 설치 방법
-
-1. [배포 ZIP](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.9/PSO-XBOX-KR-v0.9.zip)을 새 폴더에 풀고 `PSO-XBOX-KR-v0.9.exe`를 실행하세요. 저장할 드라이브에 2GB 이상 여유 공간이 필요합니다.
-2. **일본판 원본 ISO**에서 본인이 보유한 `Phantasy Star Online Episode I & II (Japan) (En,Ja,Fr,De,Es)` 디스크 이미지를 선택하세요. 이전 한글판은 원본으로 쓸 수 없습니다.
-3. **기존 Live 업데이트**는 위 표에 따라 선택하세요. 처음 설치하는 경우 대부분 비워 두면 됩니다.
-4. **새 한글판 ISO**의 저장 위치를 확인하고 **한글판 만들기**를 누르세요. 기본 파일명은 `PSO_KR-v0.9.iso`입니다. 같은 이름의 결과가 있으면 새 이름을 지정하세요.
-5. 완료 메시지를 확인하세요. 업데이트 ZIP도 생성됐다면 아래 절차를 먼저 진행하세요.
-6. **Xbox 언어를 일본어로 설정**하고 새 ISO를 실행하세요. 기존 캐릭터는 게임 내 저장 데이터로 불러오세요. 이전 버전의 실행 상태를 바로 복원하면 변경 사항이 반영되지 않을 수 있습니다.
-
-![실제 Windows 패처 화면](docs/screenshots/patcher.png)
-
-### hakuX에서 업데이트를 이미 사용 중이라면
-
-> [!WARNING]
-> GitHub에서 받은 **`PSO-XBOX-KR-v0.9.zip`은 PC용 패처 묶음**입니다. hakuX에 가져올 파일은 패처가 ISO 옆에 만든 **`PSO_KR-v0.9.zip`**입니다. 저장할 때 ISO 이름을 바꿨다면 ZIP도 같은 이름으로 생성됩니다.
-
-1. 게임에서 정상적으로 저장하고 접속을 종료한 뒤 게임을 완전히 닫으세요. 기존 ISO와 업데이트 ZIP, 세이브를 백업하세요.
-2. 기존 업데이트 ZIP이 없다면 hakuX 통합판에서 **Settings → Console → Xbox hard disk → Back up everything**으로 만든 전체 백업을 패처의 두 번째 칸에 지정할 수 있습니다. 계정과 세이브가 들어 있는 전체 백업은 본인 PC에서만 사용하세요.
-3. 패처로 만든 ISO와 업데이트 ZIP을 기기에 복사하세요. hakuX 통합판의 **Settings → Console → Xbox hard disk → Game saves → Import saves**에서 새 업데이트 ZIP을 선택하세요. 가져오기 창에 판스온(`4D53004A`) 파일 한 개가 표시되면 **Import**를 누르세요. **Restore a backup**은 전체 복원용입니다.
-4. 새 ISO를 실행하세요. 이 ZIP은 **버전을 바꿀 때 한 번** 적용하면 됩니다. 매번 실행할 때 가져올 필요는 없습니다. 이후 서버가 업데이트를 새로 설치하면 적용 상태가 바뀔 수 있습니다.
-
-패처가 만드는 업데이트 ZIP에는 `hakuX.properties`와 `TDATA/4d53004a/$u/default.xbe` 두 항목만 있습니다. 기존 다운로드 퀘스트와 캐릭터는 그대로 두세요. 이전 버전으로 돌아갈 때는 보관해 둔 ISO와 그 버전의 업데이트를 함께 사용하세요.
+- 기존 Live 업데이트 파일 선택란을 없앴습니다. PC에서 일본판 원본 ISO 하나로 두 파일을 만들 수 있습니다.
+- 결과는 v0.9에서 기존 Live 업데이트를 지정했을 때의 ISO와 동일합니다. 이미 v0.9 Live판으로 카메라를 사용하고 있다면 다시 만들 필요가 없습니다.
+- 설치된 게임 업데이트를 읽거나 인터넷에서 내려받지 않습니다. 패처에 내장한 변경 데이터를 일본판 원본에 적용해 0x101 기반 한글판을 만듭니다.
 
 ## 한글화 범위
 
-| 구분 | v0.9에 반영한 내용 |
+| 구분 | 한글화 내용 |
 | --- | --- |
 | 본편 | 타이틀, 메뉴, 아이템, 안내문, NPC 대사, 선택지 및 퀘스트 대본 54개 |
 | 화면 구성 | 반각 띄어쓰기, 안내창 여백, 게임 모드와 옵션 도움말 줄바꿈, 상태창 문자와 숫자 가독성 조정 |
@@ -104,44 +107,24 @@
 
 ## 패치 전후 해시
 
-아래 원본은 전체 디스크 이미지입니다. 패처는 게임 파일을 읽어 XISO 형식으로 다시 구성하므로 패치 후 용량이 작아집니다. 같은 일본판을 다른 방식으로 추출한 XISO는 전체 해시가 다를 수 있습니다. 패처는 내부 파일 2,243개의 크기와 SHA-256을 확인하고 결과 ISO까지 검사합니다.
+패처가 원본 파일 2,243개를 확인하고 XISO 형식으로 다시 구성합니다. 완성된 ISO의 SHA-256과 업데이트 ZIP의 실행 파일도 검증합니다.
 
-| 파일 | 크기 (바이트) | SHA-256 |
+| 구분 | 크기 (바이트) | SHA-256 |
 | --- | ---: | --- |
-| 패치 전 · 일본판 원본 | 7,825,162,240 | `df05c4bfac7ee28d65a494ee5f480a3d06e4cd1035d781eb8627c0645d9fa5b6` |
-| 패치 후 · 일반판 | 1,918,631,936 | `de04752c4a696cab10b3a0dd74dbbf7f5250cc09c4d9eb4f1219ee88d9a2ca6d` |
-| 패치 후 · Live 업데이트판 | 1,918,697,472 | `f719b9c032987266f9f1766f9939b7f3dfdc7e9bd2f31f97a26f77ecc5cbcb76` |
+| 일본판 원본 전체 디스크 이미지 | 7,825,162,240 | `df05c4bfac7ee28d65a494ee5f480a3d06e4cd1035d781eb8627c0645d9fa5b6` |
+| 한글판 ISO | 1,918,697,472 | `f719b9c032987266f9f1766f9939b7f3dfdc7e9bd2f31f97a26f77ecc5cbcb76` |
 
-| 파일 | MD5 | CRC32 |
-| --- | --- | --- |
-| 패치 전 · 일본판 원본 | `4cf94372274e1e7c4f5213e7146a92ef` | `39729A63` |
-| 패치 후 · 일반판 | `7d9c5c0c77f9ac2e6de0b2f8d11bd87b` | `8F59D050` |
-| 패치 후 · Live 업데이트판 | `464c925c6be6613e85dd176cedb6425c` | `32D7A8AC` |
+<details>
+<summary>패처와 업데이트 실행 파일 SHA-256 확인</summary>
 
-- 패처 EXE의 SHA-256은 `eb9edd8dd273b4026af09ef07862ff524ae6b9505f962b08a21de54602d9a251`입니다.
-- 업데이트판으로 만든 ZIP 안의 `default.xbe`는 SHA-256이 `772be0cee8b5f33351fc8e69a6c78c565d4917969932439c888281361717df6f`입니다. ZIP 압축 방식에 따라 컨테이너의 해시는 달라질 수 있습니다.
-- [배포 ZIP과 EXE의 SHA-256 확인](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.9/SHA256SUMS.txt) · [ISO 해시 모음](docs/hashes.txt)
+- Windows 패처 EXE  `774df6b01f89e44bf65f147b74a70744210f32ec29f597dbb8d9e928a9ae2898`
+- ISO와 hakuX용 ZIP의 `default.xbe`  `772be0cee8b5f33351fc8e69a6c78c565d4917969932439c888281361717df6f`
 
-Windows PowerShell에서 확인할 파일 이름에 맞춰 다음 명령을 사용하세요.
+</details>
 
-```powershell
-Get-FileHash -LiteralPath '.\PSO_KR-v0.9.iso' -Algorithm SHA256
-```
+[전체 해시 목록](docs/hashes.txt) · [검증 범위와 제한](docs/verification.md) · [릴리스 기록](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases)
 
-## 자주 묻는 질문
-
-**오른쪽 스틱이 반응하지 않습니다.**
-
-게임 안에서 저장 후 완전히 종료하세요. Live 업데이트가 설치된 경우 [위 절차](#hakux에서-업데이트를-이미-사용-중이라면)로 새 ZIP을 적용하고 이전 실행 상태를 복원하지 말고 v0.9 ISO로 시작하세요. 마을에서 메뉴를 닫고 트리거를 놓은 채 오른쪽 스틱을 좌우로 기울여 보세요. 여전히 반응이 없다면 에뮬레이터의 오른쪽 스틱 축 매핑을 확인하세요.
-
-**타이틀은 한글인데 대사가 영어로 나옵니다.**  
-Xbox 본체 또는 에뮬레이터의 시스템 언어와 게임의 언어 설정을 모두 일본어로 확인하세요. 게임을 완전히 종료한 뒤 새 ISO로 시작하세요. 서버가 보낸 미등록 문장은 그대로 표시될 수 있습니다.
-
-**이미 패치한 ISO에 덧씌울 수 있나요?**  
-일본판 원본 ISO로 새로 만드세요. 기존 한글 업데이트 ZIP은 두 번째 칸에만 사용할 수 있습니다.
-
-**업데이트 파일을 인식하지 못합니다.**  
-PC용 배포 ZIP을 선택하지 않았는지 확인하세요. hakuX의 전체 백업이나 지원하는 이전 업데이트 ZIP을 사용하세요. 호환되지 않는 업데이트는 적용이 중단됩니다. 설치된 업데이트나 세이브를 임의로 지우지 마세요.
+게임 원본과 완성된 ISO, 업데이트 실행 파일, DLC, 세이브, 계정은 배포하지 않습니다.
 
 **오류를 제보하려면 무엇이 필요한가요?**  
 [이슈 등록](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/issues)에 사용 환경, 일반판 또는 업데이트판 여부, 퀘스트명과 재현 순서를 적어 주세요. 캡처에서 계정과 사용자 이름을 가려 주세요. ISO, 실행 파일, 전체 백업과 세이브는 첨부하지 마세요.

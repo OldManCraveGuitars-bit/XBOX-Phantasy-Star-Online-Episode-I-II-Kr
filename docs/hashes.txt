@@ -5,22 +5,15 @@ SHA1    98a0d7ac837b79c1daccee3e2f69bae2ecb8e7fc
 MD5     4cf94372274e1e7c4f5213e7146a92ef
 CRC32   39729A63
 
-[패치 후 · 일반판]
-크기    1,918,631,936 바이트
-SHA256  de04752c4a696cab10b3a0dd74dbbf7f5250cc09c4d9eb4f1219ee88d9a2ca6d
-SHA1    c3e0cf746f65999cb16469c066f5ffd916a318cd
-MD5     7d9c5c0c77f9ac2e6de0b2f8d11bd87b
-CRC32   8F59D050
-
-[패치 후 · Live 업데이트판]
+[패치 후 · 한글판 ISO]
 크기    1,918,697,472 바이트
 SHA256  f719b9c032987266f9f1766f9939b7f3dfdc7e9bd2f31f97a26f77ecc5cbcb76
 SHA1    f04f01c353284fa60e3fa441870ab2404896441b
 MD5     464c925c6be6613e85dd176cedb6425c
 CRC32   32D7A8AC
 
-[패치 후 Live 업데이트 ZIP 내부 default.xbe]
+[ISO와 hakuX 업데이트 ZIP에 공통으로 들어 있는 default.xbe]
 SHA256  772be0cee8b5f33351fc8e69a6c78c565d4917969932439c888281361717df6f
 
-[Windows 패처 PSO-XBOX-KR-v0.9.exe]
-SHA256  eb9edd8dd273b4026af09ef07862ff524ae6b9505f962b08a21de54602d9a251
+[Windows 패처 PSO-XBOX-KR-v0.9.1.exe]
+SHA256  774df6b01f89e44bf65f147b74a70744210f32ec29f597dbb8d9e928a9ae2898
