@@ -8,7 +8,7 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("판타시스타 온라인 에피소드 I & II 한글패치")]
 [assembly:AssemblyProduct("PSO Xbox 한글패치")]
 [assembly:AssemblyVersion("0.93.0.0")]
-[assembly:AssemblyFileVersion("0.93.0.0")]
+[assembly:AssemblyFileVersion("0.93.0.1")]
 [assembly:AssemblyInformationalVersion("0.93")]
 
 namespace PSOKR {
@@ -58,7 +58,7 @@ namespace PSOKR {
         Patcher(){
             Text="판타시스타 온라인 에피소드 I & II  |  한글패치 v0.93";
             AutoScaleMode=AutoScaleMode.None;
-            ClientSize=new Size(720,566);BackColor=Paper;
+            ClientSize=new Size(720,454);BackColor=Paper;
             StartPosition=FormStartPosition.CenterScreen;MaximizeBox=false;FormBorderStyle=FormBorderStyle.FixedSingle;
             Font=new Font("Malgun Gothic",14,FontStyle.Regular,GraphicsUnit.Pixel);
             var head=new Panel {Bounds=new Rectangle(0,0,720,106),BackColor=Ink};
@@ -69,18 +69,11 @@ namespace PSOKR {
             var strip=Caption("       필수    Xbox 시스템 언어를 반드시 일본어(日本語 / Japanese)로 설정하세요.",0,106,720,43,15,Ink,true);
             strip.BackColor=Color.FromArgb(198,245,247);
             source=Field(161,"01   일본판 원본 ISO","패치 전 일본판 디스크 이미지 한 개만 선택하세요.",false);
-            dest=Field(241,"02   한글판 저장 위치","한글판 ISO와 호환용 -Live.zip을 같은 폴더에 만듭니다.",true);
-            var guide=new Panel {Bounds=new Rectangle(32,325,656,102),BackColor=Color.FromArgb(229,241,251)};
-            Controls.Add(guide);
-            guide.Controls.Add(Caption("기본 실행",16,8,205,27,14,Blue,true));
-            guide.Controls.Add(Caption("기존 업데이트는 그대로 두고 새 ISO로 시작하세요.",230,8,416,27,14,Ink,false));
-            guide.Controls.Add(Caption("호환용 -Live.zip",16,36,205,27,14,Blue,true));
-            guide.Controls.Add(Caption("이전 실행 파일이 계속 로드될 때만 사용하세요.",230,36,416,27,14,Ink,false));
-            guide.Controls.Add(Caption("hakuX     Settings  →  Console  →  Xbox hard disk  →  Game saves  →  Import saves",16,65,630,29,14,Muted,false));
-            progress=new ProgressBar{Bounds=new Rectangle(32,438,656,10),Minimum=0,Maximum=100,Style=ProgressBarStyle.Continuous};
+            dest=Field(241,"02   한글판 저장 위치","저장할 드라이브에 여유 공간이 2GB 이상 필요합니다.",true);
+            progress=new ProgressBar{Bounds=new Rectangle(32,326,656,10),Minimum=0,Maximum=100,Style=ProgressBarStyle.Continuous};
             Controls.Add(progress);
-            status=Caption("오른쪽 스틱 카메라와 기존 자동 추적을 함께 지원합니다.\n저장 공간을 2GB 이상 확보하세요.",32,465,459,65,14,Muted,false);
-            go=Btn("한글판 만들기",504,472,184,52,Blue,Color.White,Start);
+            status=Caption("원본은 그대로 보존됩니다.\n완료 후 새 ISO만 게임 폴더에 복사해 실행하세요.",32,353,459,65,14,Muted,false);
+            go=Btn("한글판 만들기",504,360,184,52,Blue,Color.White,Start);
             AcceptButton=go;
             FormClosing+=delegate(object sender,FormClosingEventArgs e){ if(busy && e.CloseReason==CloseReason.UserClosing) e.Cancel=true; };
         }
@@ -96,11 +89,10 @@ namespace PSOKR {
             go.Text="작업 중…";
             try {
                 await Task.Run(()=>Patch.Run(path,target,Report));
-                string message="한글판 제작과 검증을 완료했습니다.\n\n"+target+"\n"+Patch.LivePath(target)+
-                    "\n\n우선 새 ISO만 복사하세요. 기존 Live 업데이트는 그대로 두세요."+
-                    "\n이전 버전이 계속 실행되는 경우에만 백업 후 호환용 -Live.zip을 가져오세요."+
-                    "\nhakuX  ·  Settings → Console → Xbox hard disk → Game saves → Import saves"+
-                    "\n\nXbox 언어를 일본어로 설정한 뒤 새 ISO로 시작하고 게임 안에서 캐릭터를 불러오세요.";
+                string message="한글판 ISO를 만들고 검증했습니다.\n\n"+target+
+                    "\n\n이 ISO만 게임 폴더에 복사하세요."+
+                    "\nXbox 언어를 일본어로 설정하고 새 ISO로 시작하세요."+
+                    "\n기존 캐릭터는 게임 안에서 불러오세요.";
                 MessageBox.Show(this,message,"한글패치 v0.93",MessageBoxButtons.OK,MessageBoxIcon.Information);
             } catch(Exception ex){
                 Report(0,"작업을 중단했습니다. 선택한 파일과 저장 위치를 확인하세요.");

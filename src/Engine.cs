@@ -124,7 +124,7 @@ namespace PSOKR {
             if(entry==null || entry.Length!=expected.Length) throw new InvalidDataException(BadData);
             using(var stream=entry.Open()) {
                 if(!expected.SequenceEqual(ReadExactly(stream,expected.Length)) || stream.ReadByte()!=-1)
-                    throw new InvalidDataException("호환용 ZIP을 확인할 수 없습니다. 저장 공간을 확인하세요.");
+                    throw new InvalidDataException("출력 파일을 검증하지 못했습니다. 저장 공간을 확인하세요.");
             }
         }
         static void VerifyUpdate(Stream input,byte[] xbe) {
@@ -183,7 +183,7 @@ namespace PSOKR {
                 return targetXbe;
             }
         }
-        public static string LivePath(string iso) {
+        static string LivePath(string iso) {
             return Path.Combine(Path.GetDirectoryName(iso),Path.GetFileNameWithoutExtension(iso)+"-Live.zip");
         }
         public static void Run(string source,string dest,Action<int,string> report) {
@@ -206,20 +206,20 @@ namespace PSOKR {
                     made=true;
                     xbe=Build(original,output,report);
                 }
-                report(97,"hakuX 호환용 ZIP을 만들고 있습니다.");
+                report(97,"출력 파일을 마무리하고 있습니다.");
                 using(var zs=File.Open(ztmp,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None)) {
                     madeZip=true;
                     MakeUpdate(zs,xbe);
                     zs.Flush(true);
-                    report(99,"ISO와 호환용 ZIP의 게임 실행 파일을 대조하고 있습니다.");
+                    report(99,"게임 실행 파일을 최종 확인하고 있습니다.");
                     VerifyUpdate(zs,xbe);
                 }
                 File.Move(tmp,dest); made=false;
                 try { File.Move(ztmp,zip); madeZip=false; }
                 catch(IOException err) {
-                    throw new IOException("ISO는 완성했지만 ZIP을 저장할 수 없습니다. 다른 이름으로 다시 만드세요.",err);
+                    throw new IOException("ISO는 완성했지만 부가 파일을 저장하지 못했습니다. 저장 폴더를 확인하세요.",err);
                 }
-                report(100,"한글판 ISO와 호환용 ZIP을 만들고 검증했습니다.");
+                report(100,"한글판 ISO를 만들고 검증했습니다.");
             } finally {
                 if(made) File.Delete(tmp);
                 if(madeZip) File.Delete(ztmp);
