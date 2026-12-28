@@ -124,7 +124,7 @@ namespace PSOKR {
             if(entry==null || entry.Length!=expected.Length) throw new InvalidDataException(BadData);
             using(var stream=entry.Open()) {
                 if(!expected.SequenceEqual(ReadExactly(stream,expected.Length)) || stream.ReadByte()!=-1)
-                    throw new InvalidDataException("업데이트 ZIP을 확인할 수 없습니다. 저장 공간을 확인하세요.");
+                    throw new InvalidDataException("호환용 ZIP을 확인할 수 없습니다. 저장 공간을 확인하세요.");
             }
         }
         static void VerifyUpdate(Stream input,byte[] xbe) {
@@ -140,7 +140,7 @@ namespace PSOKR {
             using(var sha=SHA256.Create())
             using(var resource=Assembly.GetExecutingAssembly().GetManifestResourceStream("patch.gz"))
             using(var r=new BinaryReader(new GZipStream(resource,CompressionMode.Decompress))) {
-                if(Encoding.ASCII.GetString(r.ReadBytes(8))!="PSOKR091") throw new InvalidDataException(BadData);
+                if(Encoding.ASCII.GetString(r.ReadBytes(8))!="PSOKR093") throw new InvalidDataException(BadData);
                 var expectedIso=r.ReadBytes(32);
                 var expectedXbe=r.ReadBytes(32);
                 byte[] targetXbe=null;
@@ -150,7 +150,7 @@ namespace PSOKR {
                 if(count!=2243) throw new InvalidDataException(BadData);
                 int last=-1;
                 for(int i=0;i<count;i++){
-                    int percent=(int)(output.Position*89L/1918697472);
+                    int percent=(int)(output.Position*89L/1918763008);
                     if(percent!=last) {
                         report(percent,"원본 확인 및 한글판 제작 중    "+(i+1).ToString("N0")+" / "+count.ToString("N0"));
                         last=percent;
@@ -170,6 +170,11 @@ namespace PSOKR {
                     output.Write(data,0,data.Length);
                     output.Write(Zero,0,(-data.Length)&2047);
                 }
+                // The last record contains our stand-alone disc launcher.
+                var launcher=Blob(r);
+                if(launcher.Length!=20480 || r.BaseStream.ReadByte()!=-1) throw new InvalidDataException(BadData);
+                output.Write(launcher,0,launcher.Length);
+                output.Write(Zero,0,(-launcher.Length)&2047);
                 output.Write(Zero,0,(int)(-output.Position&65535L));
                 output.Flush(true); output.Position=0;
                 report(91,"완성된 ISO의 SHA-256을 확인하고 있습니다.");
@@ -178,12 +183,15 @@ namespace PSOKR {
                 return targetXbe;
             }
         }
+        public static string LivePath(string iso) {
+            return Path.Combine(Path.GetDirectoryName(iso),Path.GetFileNameWithoutExtension(iso)+"-Live.zip");
+        }
         public static void Run(string source,string dest,Action<int,string> report) {
             if(!File.Exists(source)) throw new IOException("일본판 원본 ISO 파일을 선택하세요.");
             if(!dest.EndsWith(".iso",StringComparison.OrdinalIgnoreCase))
                 throw new IOException("출력 파일 이름은 .iso로 끝나야 합니다.");
             dest=Path.GetFullPath(dest);
-            string zip=Path.ChangeExtension(dest,".zip");
+            string zip=LivePath(dest);
             foreach(string path in new[]{dest,zip}) {
                 if(File.Exists(path) || Directory.Exists(path))
                     throw new IOException("같은 이름의 파일이나 폴더가 있습니다. 새 이름이나 다른 폴더를 선택하세요.\n"+path);
@@ -198,12 +206,12 @@ namespace PSOKR {
                     made=true;
                     xbe=Build(original,output,report);
                 }
-                report(97,"hakuX용 업데이트 ZIP을 만들고 있습니다.");
+                report(97,"hakuX 호환용 ZIP을 만들고 있습니다.");
                 using(var zs=File.Open(ztmp,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None)) {
                     madeZip=true;
                     MakeUpdate(zs,xbe);
                     zs.Flush(true);
-                    report(99,"ISO와 ZIP의 실행 파일이 같은지 확인하고 있습니다.");
+                    report(99,"ISO와 호환용 ZIP의 게임 실행 파일을 대조하고 있습니다.");
                     VerifyUpdate(zs,xbe);
                 }
                 File.Move(tmp,dest); made=false;
@@ -211,7 +219,7 @@ namespace PSOKR {
                 catch(IOException err) {
                     throw new IOException("ISO는 완성했지만 ZIP을 저장할 수 없습니다. 다른 이름으로 다시 만드세요.",err);
                 }
-                report(100,"한글판 ISO와 업데이트 ZIP을 만들고 검증했습니다.");
+                report(100,"한글판 ISO와 호환용 ZIP을 만들고 검증했습니다.");
             } finally {
                 if(made) File.Delete(tmp);
                 if(madeZip) File.Delete(ztmp);
