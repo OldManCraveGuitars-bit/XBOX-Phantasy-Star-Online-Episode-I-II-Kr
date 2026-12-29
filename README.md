@@ -1,3 +1,13 @@
+# 실기 호환 시험판 · v0.93 Direct 1
+
+**[시험판 패처 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/tag/v0.93-direct1)** · [검증 기록과 빌드 방법](src/direct1/README.md)
+
+v0.93에서 게임이 시작되지 않을 때 사용하는 별도 시험판입니다. 기존 게임과 세이브는 지우지 마세요. Xbox 실기에서는 아직 검증하지 못했습니다.
+
+시험판을 빌드할 때는 src/direct1/build.cmd를 실행하세요. 아래 내용은 기존 정식판의 안내입니다.
+
+---
+
 # 판타시스타 온라인 에피소드 I & II 한글패치 v0.93
 
 **Xbox 일본판** · Windows 64비트용 패처 · 에피소드 I & II
