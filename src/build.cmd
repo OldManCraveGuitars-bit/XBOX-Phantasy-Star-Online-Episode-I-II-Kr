@@ -2,7 +2,7 @@
 setlocal
 pushd "%~dp0" || exit /b 1
 if not exist "..\out" mkdir "..\out"
-"%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /target:winexe /platform:x64 /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /resource:patch.gz,patch.gz /out:..\out\PSO-XBOX-KR-v0.93.exe Patcher.cs Engine.cs
+"%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /target:winexe /platform:x64 /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /resource:layout.gz,layout.gz /resource:patch.gz,patch.gz /out:..\out\PSO-XBOX-KR-v0.931.exe Patcher.cs Engine.cs Direct.cs
 set "result=%errorlevel%"
 popd
 exit /b %result%

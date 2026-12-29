@@ -1,24 +1,31 @@
 # Windows 패처 빌드
 
-Windows 64비트와 .NET Framework 4.8 환경에서 `src` 폴더의 `build.cmd`를 실행합니다. 빌드한 파일은 저장소 루트의 `out` 폴더에 생성됩니다. 별도 패키지를 내려받지 않습니다.
-
-- `Patcher.cs`는 Windows Forms 사용자 인터페이스와 명령행 진입점입니다.
-- `Engine.cs`는 Xbox 디스크의 파일 목록을 읽고 입력과 결과를 검증합니다.
-- `patch.gz`는 v0.93 전용 파일별 변경 데이터와 출력 디렉터리 정보입니다. 오른쪽 스틱 카메라와 0x101 기반 한글 실행 파일을 만드는 변경분을 포함합니다. 자체 시작 프로그램도 포함하며 컴파일할 때 EXE 리소스로 들어갑니다.
-- [start.s](start.s)는 디스크 시작용 프로그램의 소스입니다. 이 프로그램은 디스크의 `pso_kr.xbe`를 호출합니다. 배포 리소스에 빌드된 시작 프로그램이 이미 들어 있어 패처 빌드에는 별도 Xbox 도구가 필요하지 않습니다.
-
-## 명령행
-
-PowerShell에서 저장소 루트를 기준으로 실행하는 예시입니다.
+Windows 64비트와 .NET Framework 4.8 환경에서 저장소 루트의 다음 명령을 실행하세요. 완성된 패처는 `out` 폴더에 저장됩니다.
 
 ```powershell
 .\src\build.cmd
-$proc = Start-Process -FilePath '.\out\PSO-XBOX-KR-v0.93.exe' -ArgumentList '--patch "D:\PSO\Japan.iso" "D:\PSO\PSO_KR-v0.93.iso"' -WindowStyle Hidden -Wait -PassThru
+```
+
+| 파일 | 역할 |
+| --- | --- |
+| Patcher.cs | Windows Forms 화면과 명령행 진입점 |
+| Engine.cs, patch.gz | 일본판 원본의 파일을 검사하고 변경분을 적용해 ISO 생성 |
+| Direct.cs, layout.gz | 기존 v0.93과 Direct 1 변환, ISO와 HDD 폴더 생성 및 검증 |
+| start.s | 같은 위치의 pso_kr.xbe를 실행하는 시작 파일의 소스 |
+| test_launcher.py | Python과 Unicorn 2로 시작 파일의 경로 처리와 메모리 동작 검사 |
+
+패처 빌드에 필요한 시작 파일은 두 리소스에 들어 있습니다. 패처를 빌드할 때 별도 Xbox 도구를 받을 필요가 없습니다. 시작 파일을 수정할 경우에는 32비트 x86용 GNU as와 ld, nxdk의 Xbox 커널 임포트 라이브러리와 cxbe를 사용하고 두 리소스의 시작 파일과 검증값을 함께 갱신해야 합니다.
+
+## 명령행
+
+```powershell
+$exe = '.\out\PSO-XBOX-KR-v0.931.exe'
+$proc = Start-Process -FilePath $exe -ArgumentList '--build "D:\PSO\Japan.iso" "D:\PSO\Result"' -WindowStyle Hidden -Wait -PassThru
 $proc.ExitCode
 ```
 
-입력은 일본판 원본 ISO와 결과 ISO의 경로 두 개입니다. 예전 업데이트 파일을 인수로 넘기지 마세요. 출력 ISO와 같은 폴더에 파일명 끝에 `-Live.zip`이 붙은 호환용 ZIP이 생성됩니다. 두 경로 중 하나라도 이미 존재하면 덮어쓰지 않습니다. 종료 코드 0은 성공, 1은 처리 오류, 2는 인수 오류입니다.
+- `--build 입력경로 새출력폴더`는 창에서 만드는 것과 같은 두 가지 결과를 저장합니다. 입력은 일본판 원본 ISO 또는 v0.93과 Direct 1의 ISO나 게임 폴더입니다. 출력 폴더는 기존 입력 폴더 바깥에 지정하세요.
+- `--check 게임폴더`는 v0.931의 HDD용 게임 폴더를 검사합니다. 위 예시의 검사 대상은 `D:\PSO\Result\PSO_KR0931`입니다.
+- `--patch 일본판원본ISO 새ISO`는 기존 명령행 입력 형식으로 ISO만 만듭니다. 별도 Live ZIP은 생성하지 않습니다.
 
-## 검증
-
-[해시 목록](../docs/hashes.txt)에서 원본과 결과를 확인할 수 있습니다. 빌드 환경과 컴파일 시각에 따라 EXE의 해시는 달라질 수 있습니다. 패처는 원본의 파일별 SHA-256과 결과 ISO의 SHA-256을 검사하고, ZIP을 다시 열어 ISO에 기록한 `pso_kr.xbe`와 일치하는지 대조합니다.
+종료 코드 0은 성공, 1은 처리 오류, 2는 인수 오류입니다. [배포 파일과 결과물의 해시](../docs/hashes.txt)를 확인하세요. 컴파일 시각과 환경에 따라 EXE 해시는 달라질 수 있습니다.

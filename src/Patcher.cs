@@ -1,157 +1,128 @@
-﻿using System;
-using System.Drawing;
+using System;
 using System.IO;
-using System.Reflection;
+using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using System.Reflection;
 [assembly:AssemblyTitle("판타시스타 온라인 에피소드 I & II 한글패치")]
-[assembly:AssemblyProduct("PSO Xbox 한글패치")]
-[assembly:AssemblyVersion("0.93.0.0")]
-[assembly:AssemblyFileVersion("0.93.0.2")]
-[assembly:AssemblyInformationalVersion("0.93")]
-
+[assembly:AssemblyProduct("PSO Xbox KR")]
+[assembly:AssemblyVersion("0.931.0.0")]
+[assembly:AssemblyFileVersion("0.931.0.0")]
 namespace PSOKR {
-    sealed class Patcher : Form {
-        static readonly Color Ink=Color.FromArgb(13,34,63), Blue=Color.FromArgb(0,88,155),
-            Muted=Color.FromArgb(66,88,112), Sky=Color.FromArgb(100,232,246),
-            Paper=Color.FromArgb(245,249,253);
-        readonly TextBox source, dest;
-        readonly Label status;
+    sealed class Window : Form {
+        static readonly Color Ink=Color.FromArgb(16,36,59), Muted=Color.FromArgb(61,85,109),
+            Blue=Color.FromArgb(0,86,151), Pale=Color.FromArgb(221,235,247), Mint=Color.FromArgb(193,246,241);
+        static Font Face(int px,bool bold=false){return new Font("Malgun Gothic",px,bold?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel);}
+        readonly TextBox source, target;
         readonly ProgressBar progress;
+        readonly Label status;
         readonly Button go;
         bool busy;
-        const string FileName="PSO_KR-v0.93.iso";
-        Label Caption(string text,int x,int y,int w,int h,float size,Color c,bool bold) {
-            var l=new Label {Text=text,Bounds=new Rectangle(x,y,w,h),BackColor=Color.Transparent,
-                Font=new Font("Malgun Gothic",size,bold?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel),
-                ForeColor=c,TextAlign=ContentAlignment.MiddleLeft,UseMnemonic=false};
-            Controls.Add(l);return l;
+        Label LabelAt(string s,int x,int y,int w,int h,int size,Color color,bool bold=false){
+            var lab=new Label{Text=s,Bounds=new Rectangle(x,y,w,h),Font=Face(size,bold),UseMnemonic=false,
+                ForeColor=color,TextAlign=ContentAlignment.MiddleLeft,BackColor=Color.Transparent};
+            Controls.Add(lab);return lab;
         }
-        Button Btn(string text,int x,int y,int w,int h,Color bg,Color fg,Action action){
-            var b=new Button{Text=text,Bounds=new Rectangle(x,y,w,h),ForeColor=fg,BackColor=bg,
-                Font=new Font("Malgun Gothic",14,FontStyle.Bold,GraphicsUnit.Pixel),FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand};
-            b.FlatAppearance.BorderSize=0; b.Click+=delegate { action(); }; Controls.Add(b);return b;
+        Button ButtonAt(string s,int x,int y,int w,int h,Action action,bool primary=false){
+            var b=new Button{Text=s,Bounds=new Rectangle(x,y,w,h),Font=Face(primary?16:14,true),BackColor=primary?Blue:Pale,
+                ForeColor=primary?Color.White:Blue,FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand};
+            b.FlatAppearance.BorderSize=0;b.Click+=delegate{action();};Controls.Add(b);return b;
         }
-        TextBox Field(int y,string title,string note,bool output) {
-            Caption(title,32,y,232,26,15,Ink,true);
-            Caption(note,263,y,435,26,13,Muted,false);
-            var box=new TextBox{Bounds=new Rectangle(32,y+35,538,30),ForeColor=Ink,BorderStyle=BorderStyle.FixedSingle,
-                Font=new Font("Malgun Gothic",16,FontStyle.Regular,GraphicsUnit.Pixel),ReadOnly=true,BackColor=Color.White};
-            Controls.Add(box);
-            Btn(output?"저장 위치":"파일 선택",582,y+31,106,34,Color.FromArgb(215,232,246),Blue,delegate{
-                if(output){
-                    using(var d=new SaveFileDialog{Filter="Xbox ISO (*.iso)|*.iso",FileName=FileName,Title="새 한글판 파일 경로",OverwritePrompt=false}){
-                        if(source.Text.Length>0) d.InitialDirectory=Path.GetDirectoryName(source.Text);
-                        if(d.ShowDialog(this)==DialogResult.OK) box.Text=d.FileName;
-                    }
-                } else using(var d=new OpenFileDialog{Title=title, CheckFileExists=true,
-                    Filter="Xbox ISO (*.iso)|*.iso"}){
-                    if(d.ShowDialog(this)==DialogResult.OK) {
-                        box.Text=d.FileName;
-                        if(dest.Text.Length==0) dest.Text=Path.Combine(Path.GetDirectoryName(d.FileName),FileName);
-                    }
+        TextBox Field(int y,int w){
+            var t=new TextBox{Bounds=new Rectangle(30,y,w,28),Font=Face(15),ReadOnly=true,BackColor=Color.White,
+                ForeColor=Ink,BorderStyle=BorderStyle.FixedSingle};
+            Controls.Add(t);return t;
+        }
+        static string FolderPicker(string title){
+            using(var d=new FolderBrowserDialog{Description=title,ShowNewFolderButton=true}){
+                return d.ShowDialog()==DialogResult.OK?d.SelectedPath:null;
+            }
+        }
+        void SelectSource(string path){
+            if(string.IsNullOrWhiteSpace(path))return;
+            source.Text=path;
+            var parent=Path.GetDirectoryName(path);
+            if(!string.IsNullOrEmpty(parent))target.Text=Path.Combine(parent,Direct.Output);
+        }
+        Window(){
+            Text="판타시스타 온라인 에피소드 I & II  |  "+Direct.Version;
+            ClientSize=new Size(736,535);BackColor=Color.FromArgb(248,251,254);
+            FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
+            AutoScaleMode=AutoScaleMode.None;Font=Face(14);
+            var head=new Panel{Bounds=new Rectangle(0,0,736,95),BackColor=Ink};Controls.Add(head);
+            head.Controls.Add(LabelAt("XBOX     /     EPISODE  I  &  II",29,10,430,24,13,Mint,true));
+            head.Controls.Add(LabelAt("판타시스타 온라인 한글패치",26,32,495,49,30,Color.White,true));
+            head.Controls.Add(LabelAt(Direct.Version,624,37,100,39,18,Mint,true));
+            var notice=LabelAt("      Xbox 시스템과 게임 언어를 일본어로 설정하세요.   기존 세이브와 업데이트는 보존하세요.",0,95,736,44,15,Ink,true);
+            notice.BackColor=Mint;
+            LabelAt("01   입력",29,155,130,25,15,Ink,true);
+            LabelAt("일본판 원본 ISO 또는 v0.93 한글 ISO·게임 폴더 (Direct 1 포함)",154,155,560,25,14,Muted);
+            source=Field(189,454);
+            ButtonAt("ISO 선택",495,185,100,35,delegate{
+                using(var d=new OpenFileDialog{Filter="Xbox ISO (*.iso)|*.iso",Title="일본판 원본 또는 v0.93 한글판 ISO"}){
+                    if(d.ShowDialog(this)==DialogResult.OK)SelectSource(d.FileName);
                 }
             });
-            return box;
+            ButtonAt("폴더 선택",604,185,102,35,delegate{SelectSource(FolderPicker("dvd 폴더와 pso_kr.xbe가 있는 게임 폴더를 선택하세요."));});
+            LabelAt("02   저장 위치",29,237,130,25,15,Ink,true);
+            LabelAt("여유 공간 4GB 이상  ·  원본은 보존하고 새 폴더에 두 가지 결과를 만듭니다.",154,237,560,25,14,Muted);
+            target=Field(272,550);
+            ButtonAt("위치 변경",592,268,114,35,delegate{
+                string parent=FolderPicker("결과물을 저장할 상위 폴더를 선택하세요.");
+                if(parent!=null)target.Text=Path.Combine(parent,Direct.Output);
+            });
+            var help=new Panel{Bounds=new Rectangle(30,321,676,83),BackColor=Color.FromArgb(232,241,250)};
+            Controls.Add(help);
+            help.Controls.Add(LabelAt("HDD 실행",16,9,112,28,14,Blue,true));
+            help.Controls.Add(LabelAt("PSO_KR0931 폴더 전체를 복사하고 그 안의 default.xbe를 실행하세요.",132,9,535,28,14,Ink));
+            help.Controls.Add(LabelAt("ISO 실행",16,43,112,28,14,Blue,true));
+            help.Controls.Add(LabelAt("PSO_KR-v0.931.iso를 선택하세요. 기존 업데이트는 그대로 두세요.",132,43,535,28,14,Ink));
+            progress=new ProgressBar{Bounds=new Rectangle(30,422,676,9)};Controls.Add(progress);
+            status=LabelAt("실제 Xbox에서의 부팅은 아직 확인 전입니다.\n게임을 플레이하려면 Xbox Live 가입 및 로그인이 필요합니다.",30,445,470,65,14,Muted);
+            go=ButtonAt("두 가지 모두 만들기",518,452,188,52,Start,true);
+            FormClosing+=delegate(object s,FormClosingEventArgs e){if(busy&&e.CloseReason==CloseReason.UserClosing)e.Cancel=true;};
         }
-        Patcher(){
-            Text="판타시스타 온라인 에피소드 I & II  |  한글패치 v0.93";
-            AutoScaleMode=AutoScaleMode.None;
-            ClientSize=new Size(720,486);BackColor=Paper;
-            StartPosition=FormStartPosition.CenterScreen;MaximizeBox=false;FormBorderStyle=FormBorderStyle.FixedSingle;
-            Font=new Font("Malgun Gothic",14,FontStyle.Regular,GraphicsUnit.Pixel);
-            var head=new Panel {Bounds=new Rectangle(0,0,720,106),BackColor=Ink};
-            Controls.Add(head);
-            head.Controls.Add(Caption("XBOX     /     EPISODE  I  &  II                                    ",30,13,445,25,13,Sky,true));
-            head.Controls.Add(Caption("판타시스타 온라인",28,37,445,52,32,Color.White,true));
-            head.Controls.Add(Caption("한글패치  v0.93",541,40,155,43,19,Sky,true));
-            var strip=new Panel {Bounds=new Rectangle(0,106,720,75),BackColor=Color.FromArgb(198,245,247),TabIndex=20};
-            Controls.Add(strip);
-            strip.Controls.Add(Caption("플레이 필수",30,8,94,28,14,Blue,true));
-            strip.Controls.Add(Caption("Xbox Live 가입 및 로그인",130,8,262,28,16,Ink,true));
-            strip.Controls.Add(Caption("한글 표시",30,37,94,28,14,Blue,true));
-            strip.Controls.Add(Caption("Xbox 시스템과 게임 언어를 일본어(日本語 / Japanese)로 설정하세요.",130,37,560,28,14,Ink,false));
-            const string guideUrl="https://github.com/OldManCraveGuitars-bit/Insignia-One";
-            var guide=new LinkLabel {
-                Text="안드로이드 권장 · Insignia 원클릭 링크 복사",
-                Bounds=new Rectangle(348,8,340,28),TextAlign=ContentAlignment.MiddleRight,
-                Font=new Font("Malgun Gothic",14,FontStyle.Bold,GraphicsUnit.Pixel),
-                LinkColor=Blue,ActiveLinkColor=Ink,VisitedLinkColor=Blue,
-                AccessibleDescription="안드로이드 가입 및 로그인 안내 주소를 복사합니다."
-            };
-            guide.LinkClicked+=delegate {
-                try {
-                    Clipboard.SetText(guideUrl);
-                    guide.Text="Insignia 원클릭 안내 링크 복사 완료";
-                } catch(System.Runtime.InteropServices.ExternalException) {
-                    MessageBox.Show(this,"브라우저에서 아래 주소를 열어 주세요.\n\n"+guideUrl,
-                        "Insignia 원클릭 안내",MessageBoxButtons.OK,MessageBoxIcon.Information);
-                }
-            };
-            strip.Controls.Add(guide);
-            source=Field(193,"01   일본판 원본 ISO","패치 전 일본판 디스크 이미지 한 개만 선택하세요.",false);
-            dest=Field(273,"02   한글판 저장 위치","저장할 드라이브에 여유 공간이 2GB 이상 필요합니다.",true);
-            progress=new ProgressBar{Bounds=new Rectangle(32,358,656,10),Minimum=0,Maximum=100,Style=ProgressBarStyle.Continuous};
-            Controls.Add(progress);
-            status=Caption("원본은 그대로 보존됩니다.\n완료 후 새 ISO만 게임 폴더에 복사해 실행하세요.",32,385,459,65,14,Muted,false);
-            go=Btn("한글판 만들기",504,392,184,52,Blue,Color.White,Start);
-            AcceptButton=go;
-            FormClosing+=delegate(object sender,FormClosingEventArgs e){ if(busy && e.CloseReason==CloseReason.UserClosing) e.Cancel=true; };
-        }
-        void Report(int value,string message){
-            if(InvokeRequired){ Invoke(new Action<int,string>(Report),value,message);return; }
-            progress.Value=value; status.Text=message;
+        void Report(int value,string s){
+            if(InvokeRequired){Invoke(new Action<int,string>(Report),value,s);return;}
+            progress.Value=value;status.Text=s;
         }
         async void Start(){
             if(busy)return;
-            string path=source.Text, target=dest.Text;
-            busy=true;
-            foreach(Control c in Controls) if(c is Button)c.Enabled=false;
-            go.Text="작업 중…";
+            string input=source.Text, output=target.Text;
+            busy=true;go.Text="작업 중…";
+            foreach(Control c in Controls)if(c is Button)c.Enabled=false;
             try {
-                await Task.Run(()=>Patch.Run(path,target,Report));
-                string message="한글판 ISO를 만들고 검증했습니다.\n\n"+target+
-                    "\n\n이 ISO만 게임 폴더에 복사하세요."+
-                    "\nXbox 언어를 일본어로 설정하고 새 ISO로 시작하세요."+
-                    "\n기존 캐릭터는 게임 안에서 불러오세요.";
-                MessageBox.Show(this,message,"한글패치 v0.93",MessageBoxButtons.OK,MessageBoxIcon.Information);
-            } catch(Exception ex){
-                Report(0,"작업을 중단했습니다. 선택한 파일과 저장 위치를 확인하세요.");
-                MessageBox.Show(this,ex.Message,"한글패치 v0.93",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                await Task.Run(()=>Direct.Build(input,output,Report));
+                MessageBox.Show(this,"두 가지 결과를 검증했습니다.\n\n"+output+
+                    "\n\n실행 방식에 맞는 한 가지만 새 위치에 복사하세요.\n기존 게임이나 세이브에 덮어쓰지 마세요.",
+                    Direct.Version,MessageBoxButtons.OK,MessageBoxIcon.Information);
+            } catch(Exception e){
+                Report(0,"작업을 중단했습니다. 원본과 저장 위치를 확인하세요.");
+                MessageBox.Show(this,e.Message,Direct.Version,MessageBoxButtons.OK,MessageBoxIcon.Warning);
             } finally {
-                busy=false;
-                foreach(Control c in Controls) if(c is Button)c.Enabled=true;
-                go.Text="한글판 만들기";
+                busy=false;go.Text="두 가지 모두 만들기";
+                foreach(Control c in Controls)if(c is Button)c.Enabled=true;
             }
         }
-        [STAThread]
-        static int Main(string[] args) {
-            if(args.Length>0 && args[0]=="--patch"){
-                if(args.Length!=3) return 2;
-                try {
-                    Patch.Run(args[1],args[2],delegate(int value,string s){ if(value%10==0)Console.WriteLine(s); });
-                    return 0;
-                } catch(Exception ex) { Console.Error.WriteLine(ex.Message);return 1; }
-            }
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            using(var form=new Patcher()){
-                if(args.Length==2 && args[0]=="--preview"){
-                    using(var img=new Bitmap(form.ClientSize.Width,form.ClientSize.Height)){
-                        form.FormBorderStyle=FormBorderStyle.None;
-                        form.ClientSize=img.Size;
-                        form.ShowInTaskbar=false; form.Opacity=0; form.Show(); form.Refresh();
-                        form.DrawToBitmap(img,new Rectangle(Point.Empty,img.Size));
-                        using(var stream=new FileStream(args[1],FileMode.CreateNew)) img.Save(stream,System.Drawing.Imaging.ImageFormat.Png);
-                    }
-                    return 0;
+        static void Log(int n,string msg){if(n%10==0)Console.WriteLine(msg);}
+        [STAThread] static int Main(string[] args){
+            try {
+                if(args.Length==3&&args[0]=="--patch"){Patch.Run(args[1],args[2],Log);return 0;}
+                if(args.Length==3&&args[0]=="--build"){Direct.Build(args[1],args[2],Log);return 0;}
+                if(args.Length==2&&args[0]=="--check"){Direct.Check(args[1],Log);return 0;}
+                Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+                using(var form=new Window()){
+                    if(args.Length==2&&args[0]=="--preview"){
+                        using(var bmp=new Bitmap(form.ClientSize.Width,form.ClientSize.Height)){
+                            form.FormBorderStyle=FormBorderStyle.None;form.ClientSize=bmp.Size;
+                            form.Opacity=0;form.ShowInTaskbar=false;form.Show();form.Refresh();
+                            form.DrawToBitmap(bmp,new Rectangle(Point.Empty,bmp.Size));
+                            using(var f=new FileStream(args[1],FileMode.CreateNew))bmp.Save(f,System.Drawing.Imaging.ImageFormat.Png);
+                        }
+                    } else if(args.Length==0)Application.Run(form);else return 2;
                 }
-                if(args.Length!=0) return 2;
-                Application.Run(form);
-            }
-            return 0;
+                return 0;
+            }catch(Exception e){Console.Error.WriteLine(e.Message);return 1;}
         }
     }
 }
-

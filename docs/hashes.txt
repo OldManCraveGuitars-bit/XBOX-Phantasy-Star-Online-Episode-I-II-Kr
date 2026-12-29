@@ -5,15 +5,18 @@ SHA1    98a0d7ac837b79c1daccee3e2f69bae2ecb8e7fc
 MD5     4cf94372274e1e7c4f5213e7146a92ef
 CRC32   39729A63
 
-[패치 후 · PSO_KR-v0.93.iso]
+[패치 후 · PSO_KR-v0.931.iso]
 크기    1,918,763,008 바이트
-SHA256  551197f24d02d3e6cd0904021491abb46ecbb3c2f525e5104071438e2bf4ceb7
+SHA256  28a71dd79d33eec2ea9e8ef7cee11d2e9c2d314655626a01136e9bdb6c595120
 
-[호환용 · PSO_KR-v0.93-Live.zip]
-SHA256  af49710fa592386505d76e18a987deacf2595f4cadfa906151a262fc4c6cd6d7
+[시작 파일 · default.xbe]
+크기    20,480 바이트
+SHA256  fbb1f9f39007b6c13f41736607eddd23bd3501ad7b47ce04d2806a55e2fb348a
 
-[ISO의 pso_kr.xbe와 호환용 ZIP의 TDATA/4d53004a/$u/default.xbe]
+[한글 게임 본체 · pso_kr.xbe]
+크기    8,223,120 바이트
 SHA256  488c76b22d6a521bd479f061b7aef500f7131bbd420103f8b9f05bc2c77b1572
 
-[Windows 패처 · PSO-XBOX-KR-v0.93.exe]
-SHA256  25abb855ac0a35bbec0221125e0dcd423fce15c62f27e4d55dac7f37688e8e6c
+[배포 파일 · SHA-256]
+5f8763ccefc198f13c9601432a48c709efef182eaddb2b9487c169aa5dd65569  PSO-XBOX-KR-v0.931.zip
+2db07e7dcb22eed3250a5a2af3b84fb97edabb58ffb5d092dbf9159af8423f28  PSO-XBOX-KR-v0.931.exe
