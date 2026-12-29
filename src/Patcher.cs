@@ -8,7 +8,7 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("판타시스타 온라인 에피소드 I & II 한글패치")]
 [assembly:AssemblyProduct("PSO Xbox 한글패치")]
 [assembly:AssemblyVersion("0.93.0.0")]
-[assembly:AssemblyFileVersion("0.93.0.1")]
+[assembly:AssemblyFileVersion("0.93.0.2")]
 [assembly:AssemblyInformationalVersion("0.93")]
 
 namespace PSOKR {
@@ -58,7 +58,7 @@ namespace PSOKR {
         Patcher(){
             Text="판타시스타 온라인 에피소드 I & II  |  한글패치 v0.93";
             AutoScaleMode=AutoScaleMode.None;
-            ClientSize=new Size(720,454);BackColor=Paper;
+            ClientSize=new Size(720,486);BackColor=Paper;
             StartPosition=FormStartPosition.CenterScreen;MaximizeBox=false;FormBorderStyle=FormBorderStyle.FixedSingle;
             Font=new Font("Malgun Gothic",14,FontStyle.Regular,GraphicsUnit.Pixel);
             var head=new Panel {Bounds=new Rectangle(0,0,720,106),BackColor=Ink};
@@ -66,14 +66,36 @@ namespace PSOKR {
             head.Controls.Add(Caption("XBOX     /     EPISODE  I  &  II                                    ",30,13,445,25,13,Sky,true));
             head.Controls.Add(Caption("판타시스타 온라인",28,37,445,52,32,Color.White,true));
             head.Controls.Add(Caption("한글패치  v0.93",541,40,155,43,19,Sky,true));
-            var strip=Caption("       필수    Xbox 시스템 언어를 반드시 일본어(日本語 / Japanese)로 설정하세요.",0,106,720,43,15,Ink,true);
-            strip.BackColor=Color.FromArgb(198,245,247);
-            source=Field(161,"01   일본판 원본 ISO","패치 전 일본판 디스크 이미지 한 개만 선택하세요.",false);
-            dest=Field(241,"02   한글판 저장 위치","저장할 드라이브에 여유 공간이 2GB 이상 필요합니다.",true);
-            progress=new ProgressBar{Bounds=new Rectangle(32,326,656,10),Minimum=0,Maximum=100,Style=ProgressBarStyle.Continuous};
+            var strip=new Panel {Bounds=new Rectangle(0,106,720,75),BackColor=Color.FromArgb(198,245,247),TabIndex=20};
+            Controls.Add(strip);
+            strip.Controls.Add(Caption("플레이 필수",30,8,94,28,14,Blue,true));
+            strip.Controls.Add(Caption("Xbox Live 가입 및 로그인",130,8,262,28,16,Ink,true));
+            strip.Controls.Add(Caption("한글 표시",30,37,94,28,14,Blue,true));
+            strip.Controls.Add(Caption("Xbox 시스템과 게임 언어를 일본어(日本語 / Japanese)로 설정하세요.",130,37,560,28,14,Ink,false));
+            const string guideUrl="https://github.com/OldManCraveGuitars-bit/Insignia-One";
+            var guide=new LinkLabel {
+                Text="안드로이드 권장 · Insignia 원클릭 링크 복사",
+                Bounds=new Rectangle(348,8,340,28),TextAlign=ContentAlignment.MiddleRight,
+                Font=new Font("Malgun Gothic",14,FontStyle.Bold,GraphicsUnit.Pixel),
+                LinkColor=Blue,ActiveLinkColor=Ink,VisitedLinkColor=Blue,
+                AccessibleDescription="안드로이드 가입 및 로그인 안내 주소를 복사합니다."
+            };
+            guide.LinkClicked+=delegate {
+                try {
+                    Clipboard.SetText(guideUrl);
+                    guide.Text="Insignia 원클릭 안내 링크 복사 완료";
+                } catch(System.Runtime.InteropServices.ExternalException) {
+                    MessageBox.Show(this,"브라우저에서 아래 주소를 열어 주세요.\n\n"+guideUrl,
+                        "Insignia 원클릭 안내",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                }
+            };
+            strip.Controls.Add(guide);
+            source=Field(193,"01   일본판 원본 ISO","패치 전 일본판 디스크 이미지 한 개만 선택하세요.",false);
+            dest=Field(273,"02   한글판 저장 위치","저장할 드라이브에 여유 공간이 2GB 이상 필요합니다.",true);
+            progress=new ProgressBar{Bounds=new Rectangle(32,358,656,10),Minimum=0,Maximum=100,Style=ProgressBarStyle.Continuous};
             Controls.Add(progress);
-            status=Caption("원본은 그대로 보존됩니다.\n완료 후 새 ISO만 게임 폴더에 복사해 실행하세요.",32,353,459,65,14,Muted,false);
-            go=Btn("한글판 만들기",504,360,184,52,Blue,Color.White,Start);
+            status=Caption("원본은 그대로 보존됩니다.\n완료 후 새 ISO만 게임 폴더에 복사해 실행하세요.",32,385,459,65,14,Muted,false);
+            go=Btn("한글판 만들기",504,392,184,52,Blue,Color.White,Start);
             AcceptButton=go;
             FormClosing+=delegate(object sender,FormClosingEventArgs e){ if(busy && e.CloseReason==CloseReason.UserClosing) e.Cancel=true; };
         }
