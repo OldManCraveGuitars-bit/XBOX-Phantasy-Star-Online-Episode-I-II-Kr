@@ -1,4 +1,4 @@
-// v0.931 Icon ISO and HDD output, including upgrades from verified v0.93 game data.
+// v0.931 Data ISO and HDD output, including upgrades from verified v0.93 game data.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,11 +10,11 @@ using System.Text;
 
 namespace PSOKR {
     static class Direct {
-        public const string Version = "v0.931 Icon";
-        public const string Folder = "PSO_KR0931_Icon";
-        public const string DiscName = "PSO_KR-v0.931-Icon.iso";
-        public const string Output = "PSO-KR-v0.931-Icon";
-        internal const string DirectSha = "acd42a47c2d49745e597e81efd6922cc6185a960cd8fdf7e375f3359cef11aa7";
+        public const string Version = "v0.931 Data";
+        public const string Folder = "PSO_KR0931_Data";
+        public const string DiscName = "PSO_KR-v0.931-Data.iso";
+        public const string Output = "PSO-KR-v0.931-Data";
+        internal const string DirectSha = "2ab0e63bf26e145364adf5b8ebeb88e400ab7e68f279d92cf29e5b017aa0f347";
         const string GameSha = "488c76b22d6a521bd479f061b7aef500f7131bbd420103f8b9f05bc2c77b1572";
         const int Sector = 2048, Count = 2244;
         static readonly byte[] Zeros = new byte[Sector];
@@ -47,6 +47,12 @@ namespace PSOKR {
                     if(next!=936874 || data.ReadByte()!=-1 || !names.Contains("pso_kr.xbe") ||
                        Items[Count-1].Key!="default.xbe" || Items[Count-1].Start!=936864 || Items[Count-1].Size!=Template.Length)throw new InvalidDataException("파일 목록 길이 오류");
                     DashboardIcon.UpdateDirectory(Header);
+                    DataPriority.UpdateDirectory(Header);
+                    var main=Items.Single(item=>item.Key=="pso_kr.xbe");
+                    if(main.Size!=DataPriority.InputSize || Hex(main.Hash)!=DataPriority.Original)throw new InvalidDataException("게임 목록 오류");
+                    main.Size=DataPriority.Size;
+                    for(int j=0;j<main.Hash.Length;j++)
+                        main.Hash[j]=Convert.ToByte(DataPriority.Result.Substring(2*j,2),16);
                     var updated=Items[Count-1];
                     updated.Size=DashboardIcon.FileSize;
                     for(int j=0;j<updated.Hash.Length;j++)
@@ -92,10 +98,15 @@ namespace PSOKR {
                 for(int i=0;i<Count;i++){
                     var r=layout.Items[i];
                     string key=r.Key=="pso_kr.xbe"?main:r.Key;
-                    var bytes=r.Key=="default.xbe" ? launcher : (folder ? FromFolder(source,key,r) : disc.Get(key,r.Size));
+                    var input=r.Key=="pso_kr.xbe" ? new Record { Size=DataPriority.InputSize } : r;
+                    var bytes=r.Key=="default.xbe" ? launcher : (folder ? FromFolder(source,key,input) : disc.Get(key,input.Size));
                     if(bytes==null)throw new InvalidDataException("시작 파일 생성 순서 오류");
+                    if(r.Key=="pso_kr.xbe"){
+                        var original=bytes;
+                        bytes=DataPriority.Apply(original);
+                        launcher=DashboardIcon.Attach(layout.Template,original);
+                    }
                     Verify(bytes,r,sha);
-                    if(r.Key=="pso_kr.xbe")launcher=DashboardIcon.Attach(layout.Template,bytes);
                     if(output.Position!=r.Start*(long)Sector)throw new InvalidDataException("파일 위치 오류");
                     output.Write(bytes,0,bytes.Length);
                     output.Write(Zeros,0,(-bytes.Length)&2047);
@@ -138,8 +149,7 @@ namespace PSOKR {
         }
         public static void Check(string directory,Action<int,string> report){
             if(!Directory.Exists(directory))throw new DirectoryNotFoundException("게임 폴더를 지정하세요.");
-            ResolveGame(directory);
-            if(!DigestIfPresent(Path.Combine(directory,"pso_kr.xbe"),GameSha))
+            if(!DigestIfPresent(Path.Combine(directory,"pso_kr.xbe"),DataPriority.Result))
                 throw new InvalidDataException("이 폴더에서 v0.931 한글 본체를 찾지 못했습니다. 게임 폴더를 입력으로 지정해 새로 만드세요.");
             CheckFolder(directory,new Layout(),report);
             report(100,"한글 게임 본체와 데이터 2,244개를 확인했습니다.");

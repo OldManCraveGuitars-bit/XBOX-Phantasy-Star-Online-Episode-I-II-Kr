@@ -120,6 +120,7 @@ namespace PSOKR {
                 byte[] targetXbe=null;
                 var header=Blob(r);
                 DashboardIcon.UpdateDirectory(header);
+                DataPriority.UpdateDirectory(header);
                 output.Write(header,0,header.Length);
                 int count=r.ReadInt32();
                 if(count!=2243) throw new InvalidDataException(BadData);
@@ -141,6 +142,7 @@ namespace PSOKR {
                         if(targetXbe!=null || !expectedXbe.SequenceEqual(sha.ComputeHash(data)))
                             throw new InvalidDataException(BadData);
                         targetXbe=data;
+                        data=DataPriority.Apply(data);
                     }
                     output.Write(data,0,data.Length);
                     output.Write(Zero,0,(-data.Length)&2047);
