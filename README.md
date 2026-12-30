@@ -1,16 +1,4 @@
-# v0.931 Data · 업데이트 데이터와 한글판의 충돌 확인용 시험판
-
-한글화한 리소스 93개를 읽을 때는 같은 이름의 업데이트 파일보다 현재 게임 폴더의 한글 데이터를 우선합니다. 나머지 업데이트 파일과 다운로드 퀘스트는 기존 조회 방식을 유지합니다. 대시보드 아이콘 수정도 포함합니다.
-
-기존 설치를 보존하고 새 PSO_KR0931_Data 폴더 전체 또는 PSO_KR-v0.931-Data.iso를 사용하세요. 기존 세이브와 업데이트 폴더는 바꾸지 마세요. 실제 Xbox에서 일본어로 돌아가는 현상이 해결됐는지와 온라인 호환성은 확인 전입니다.
-
-[데이터 우선 시험 기록](docs/data-test.md) · [빌드 방법](src/README.md)
-
-아래 다운로드 링크와 검증 기록은 기존 정식 v0.931 기준입니다.
-
----
-
-# 판타시스타 온라인 에피소드 I & II 한글패치 v0.931
+# 판타시스타 온라인 에피소드 I & II 한글패치 v0.932
 
 **Xbox 일본판** · Windows 64비트용 패처 · 에피소드 I & II
 
@@ -21,28 +9,34 @@
 >
 > **안드로이드에서는 [Insignia 원클릭](https://github.com/OldManCraveGuitars-bit/Insignia-One)으로 가입하고 로그인하는 것을 권장합니다.** 안내에 따라 가입한 뒤 내장 hakuX에서 로그인을 확인하세요.
 
-**[패처와 한국어 설명서 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.931/PSO-XBOX-KR-v0.931.zip)**　[EXE만 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.931/PSO-XBOX-KR-v0.931.exe)　[SHA-256](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.931/SHA256SUMS.txt)　[변경 기록](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases)
+**[패처와 한국어 설명서 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.932/PSO-XBOX-KR-v0.932.zip)**　[EXE만 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.932/PSO-XBOX-KR-v0.932.exe)　[SHA-256](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.932/SHA256SUMS.txt)　[변경 기록](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases)
 
 **한글 표시 설정**　가입과 로그인을 마친 뒤 Xbox 시스템과 게임 언어를 **일본어(日本語 / Japanese)**로 설정하세요.
 
-**기존 한글판에서 업데이트할 때** 게임 안에서 저장하고 완전히 종료한 뒤 새 ISO 또는 새 게임 폴더에서 시작하세요. 기존 Live 업데이트와 세이브, 다운로드 퀘스트는 그대로 두세요.
+## v0.932에서 달라진 점
 
-| 한글 타이틀 | VR 탑 알파 · 노바에서 확인한 대화 |
+기존 타이틀 업데이트 복원 후 일부 대사가 일본어로 돌아온다는 제보에 대응한 버전입니다. 한글패치가 바꾼 [93개 파일](docs/priority-files.txt)은 업데이트에 같은 경로의 파일이 있어도 현재 게임 폴더 또는 ISO에서 읽습니다. 대시보드 아이콘이 깨지는 문제에 대응해 시작 파일에도 원본 게임의 타이틀 이미지를 넣었습니다.
+
+**세이브와 타이틀 업데이트, 다운로드 퀘스트를 지우지 마세요.** `TDATA`와 `UDATA`는 그대로 두세요. 이번 버전은 `pso_kr.xbe`도 변경되어 `default.xbe`만 교체하면 적용되지 않습니다.
+
+같은 파일에 공식 업데이트가 적용한 변경은 반영되지 않을 수 있습니다. 문제가 생기면 이전 게임 폴더나 ISO로 돌아갈 수 있도록 기존 설치를 보관하세요.
+
+PC xemu에서 ISO와 가상 HDD 모두 한글 타이틀까지 확인했습니다. **실제 Xbox에서 제보된 대사와 아이콘 표시, 이번 버전의 온라인 플레이는 확인 전입니다.** [시험 환경과 결과](docs/data-test.md)
+
+| v0.932 · 가상 HDD에서 실행 | VR 탑 알파 · 기존 개발판에서 확인한 대화 |
 | :---: | :---: |
-| ![한글 타이틀](docs/screenshots/title.png) | ![제어탑에 대해 알려 주는 NPC](docs/screenshots/vr-alpha.png) |
+| ![한글 타이틀](docs/screenshots/data-hdd.png) | ![제어탑에 대해 알려 주는 NPC](docs/screenshots/vr-alpha.png) |
 
 ## 빠른 설치
 
-1. Windows 64비트 PC에서 ZIP을 풀고 `PSO-XBOX-KR-v0.931.exe`를 실행하세요. 여유 공간이 4GB 이상 필요합니다.
-2. 일본판 원본 ISO, v0.93 또는 Direct 1 한글 ISO, 이미 풀어 놓은 한글 게임 폴더 중 하나를 선택하세요.
-3. **두 가지 모두 만들기**를 누르세요. 검증이 끝나면 아래 두 결과 중 하나만 사용하세요.
+1. 게임을 저장하고 완전히 종료하세요. Windows 64비트 PC에서 ZIP을 풀고 `PSO-XBOX-KR-v0.932.exe`를 실행하세요.
+2. 일본판 원본 ISO나 기존 v0.93·v0.931 한글 ISO 또는 게임 폴더를 선택하세요. Direct 1도 지원합니다.
+3. 여유 공간이 4GB 이상인 새 위치를 지정하고 **두 가지 모두 만들기**를 누르세요. 기존 게임을 보관하고 아래 두 결과 중 하나만 사용하세요.
 
 | 환경 | 실행 방법 |
 | --- | --- |
-| 실제 Xbox에서 HDD에 풀어 플레이 | **`PSO_KR0931` 폴더 전체**를 새 위치에 복사하고 그 안의 **`default.xbe`**를 실행하세요. `pso_kr.xbe`도 같은 폴더에 있어야 합니다. |
-| 하쿠X 또는 ISO 마운트 | **`PSO_KR-v0.931.iso`**를 직접 선택해 처음부터 부팅하세요. 이전 에뮬레이터 저장 상태는 사용하지 마세요. |
-
-기존 게임 폴더 위에 덮어쓰지 마세요. HDD에서는 시작 파일과 한글 본체, dvd 폴더를 모두 보존하세요. **Xbox 실기의 부팅은 아직 확인 전입니다.** 노바 하쿠X에서 기존 업데이트를 유지한 채 한글 타이틀과 게임 데이터 선택까지 확인했습니다. [검증 결과 보기](docs/verification.md)
+| Xbox HDD에 풀어서 실행 | **`PSO_KR0932` 폴더 전체**를 새 위치에 복사하고 폴더 안의 `default.xbe`를 실행하세요. |
+| 하쿠X 또는 ISO 마운트 | **`PSO_KR-v0.932.iso`**를 직접 선택해 부팅하세요. 에뮬레이터의 이전 실행 상태는 복원하지 마세요. |
 
 <details>
 <summary>패처 화면과 지원 원본 확인</summary>
@@ -53,29 +47,20 @@
 
 </details>
 
-## v0.931에서 달라진 점
-
-- HDD에 풀어 실행할 때 시작 파일이 현재 게임 폴더를 찾아 한글 본체를 엽니다. ISO로 실행할 때는 디스크의 한글 본체를 엽니다.
-- 일본판 원본 외에 v0.93과 Direct 1 한글 ISO 및 게임 폴더도 입력할 수 있습니다. 결과물은 ISO와 HDD용 폴더입니다. 별도 Live ZIP이 필요하지 않습니다.
-- 정식 v0.93과 비교해 시작 파일 하나만 바뀌었습니다. 한글 게임 본체와 번역, 오른쪽 스틱 카메라, 타이틀 ID와 본체 버전은 같습니다.
-
-### v0.93에서 적용한 번역과 기능
-
-- **ISO 우선 실행**　기존 업데이트가 있어도 새 ISO의 게임 실행 파일을 읽도록 시작 방식을 바꿨습니다. 타이틀 ID `4D53004A`와 게임 본체의 업데이트 버전 `0x101`을 유지했습니다.
-- **다운로드 퀘스트**　기존 방식으로 폴더를 찾지 못할 때 다른 방식으로 한 번 더 찾습니다. 매그 육성용 퀘스트(930)의 상점, 선택지, 가격, 구입 수량과 의뢰서를 번역했습니다.
-- **온라인 퀘스트**　VR 탑 알파·베타와 황혼의 성역 1.5+에서 확보한 대화, 훈련 안내, 보상, 선택지와 의뢰서를 반영했습니다.
-- **번역 검수**　추가 번역표에 560개 항목을 넣고 기존 315개 항목의 오역, 금액, 용어와 표현을 다듬었습니다.
-
 ## 설치 후 문제가 생겼다면
+
+이전에 일본어가 나온 장면에서 한글이 보이고 퀘스트 진행과 보상도 정상이면 추가 설정은 필요 없습니다. 업데이트와 겹치는 파일이 없는 환경에서는 v0.931과 같은 대사가 나올 수 있습니다.
 
 | 증상 | 확인할 내용 |
 | --- | --- |
 | 게이머태그가 목록에 없습니다 | 게임을 실행할 기기나 hakuX에서 Xbox Live 로그인을 완료했는지 확인하세요. 안드로이드에서는 [Insignia 원클릭 사용법](https://github.com/OldManCraveGuitars-bit/Insignia-One)을 참고하세요. |
-| 시작부터 일본어가 나옵니다 | 시스템과 게임 언어를 일본어로 설정하고 v0.931 ISO 또는 새 게임 폴더를 선택했는지 확인하세요. 이전 실행 상태를 닫고 새로 부팅하세요. |
+| 시작부터 일본어가 나옵니다 | 시스템과 게임 언어를 일본어로 설정하고 v0.932 ISO 또는 새 게임 폴더를 선택했는지 확인하세요. 이전 실행 상태를 닫고 새로 부팅하세요. |
 | 예전 카메라나 번역이 그대로입니다 | 게임을 완전히 닫고 새 ISO 또는 새 게임 폴더에서 실행하세요. 이전 버전의 실행 상태를 복원하면 이전 코드가 실행됩니다. |
 | 업데이트 요구가 반복됩니다 | 새 ISO에서 재현되는지 확인하세요. 온라인 서비스에서 요구하는 공식 업데이트는 한글패치와 별개입니다. |
 | 930번이 목록에 없습니다 | 보유 중인 다운로드 퀘스트는 오프라인 길드에서 확인하세요. 패치에 DLC 데이터는 들어 있지 않습니다. |
-| 일부 의뢰만 원문입니다 | 서버가 보낸 문구와 번역표의 내용이 다를 수 있습니다. 퀘스트 이름과 해당 화면을 알려 주세요. |
+| 특정 다운로드 퀘스트만 일본어·영어로 나옵니다 | 퀘스트 이름, 언어판, 문제가 나온 화면을 알려 주세요. 다운로드한 대본 자체는 이번 파일 우선 처리 대상에 포함되지 않습니다. |
+| 대시보드 아이콘이 갱신되지 않습니다 | 새 게임 폴더나 ISO를 선택했는지 확인한 후 게임 목록을 새로고침하세요. |
+| 일부 온라인 의뢰만 원문입니다 | 서버가 보낸 문구와 번역표의 내용이 다를 수 있습니다. 퀘스트 이름과 해당 화면을 알려 주세요. |
 | HDD에서 시작되지 않습니다 | 게임 폴더 전체를 새 위치에 복사했는지 확인하세요. 그 안의 default.xbe와 pso_kr.xbe가 모두 필요합니다. 대시보드 이름, 실행 경로와 마지막 화면을 알려 주세요. |
 | PC xemu에서 디스크가 인식되지 않습니다 | ISO를 영문 경로에 두고 다시 선택하세요. |
 
@@ -105,7 +90,7 @@
 
 일부 서버 전용 의뢰 설명은 지역과 목표를 중심으로 요약했습니다. 일부 대사는 기계 번역 초안과 다른 판본을 참고했습니다. 서버 전용 퀘스트의 모든 분기를 확인하지 못했으며, 미등록 문구나 서버에서 변경한 대사에는 영어·일본어가 남을 수 있습니다.
 
-[검증 범위와 제한](docs/verification.md) · [파일별 해시](docs/hashes.txt) · [빌드 방법](src/README.md)
+[v0.932 검증 결과](docs/data-test.md) · [이전 버전 검증 기록](docs/verification.md) · [파일별 해시](docs/hashes.txt) · [빌드 방법](src/README.md)
 
 ## 게임 화면
 

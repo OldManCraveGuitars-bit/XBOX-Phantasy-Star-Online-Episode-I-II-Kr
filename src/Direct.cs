@@ -1,4 +1,4 @@
-// v0.931 Data ISO and HDD output, including upgrades from verified v0.93 game data.
+// v0.932 ISO and HDD output, including upgrades from verified v0.93 game data.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,10 +10,10 @@ using System.Text;
 
 namespace PSOKR {
     static class Direct {
-        public const string Version = "v0.931 Data";
-        public const string Folder = "PSO_KR0931_Data";
-        public const string DiscName = "PSO_KR-v0.931-Data.iso";
-        public const string Output = "PSO-KR-v0.931-Data";
+        public const string Version = "v0.932";
+        public const string Folder = "PSO_KR0932";
+        public const string DiscName = "PSO_KR-v0.932.iso";
+        public const string Output = "PSO-KR-v0.932";
         internal const string DirectSha = "2ab0e63bf26e145364adf5b8ebeb88e400ab7e68f279d92cf29e5b017aa0f347";
         const string GameSha = "488c76b22d6a521bd479f061b7aef500f7131bbd420103f8b9f05bc2c77b1572";
         const int Sector = 2048, Count = 2244;
@@ -70,17 +70,17 @@ namespace PSOKR {
                 var path=Path.Combine(source,name);
                 if(File.Exists(path) && new FileInfo(path).Length==8223120 && Digest(path,GameSha))return name;
             }
-            throw new InvalidDataException("v0.93 계열 한글 게임 본체를 찾지 못했습니다.\n게임 폴더의 pso_kr.xbe 또는 default.xbe가 필요합니다.\n일본판 원본 ISO나 v0.93 ISO로 다시 시도하세요.");
+            throw new InvalidDataException("v0.93 계열 한글 게임 본체를 찾지 못했습니다.\n게임 폴더의 pso_kr.xbe 또는 default.xbe가 필요합니다.\n일본판 원본 ISO나 v0.93·v0.931 ISO로 다시 시도하세요.");
         }
         static byte[] FromFolder(string directory,string key,Record item){
             string input=Path.Combine(directory,key);
             if(!File.Exists(input) || new FileInfo(input).Length!=item.Size)
-                throw new InvalidDataException("파일이 없거나 크기가 다릅니다.\n"+key+"\n일본판 원본 ISO 또는 v0.93 ISO로 시도하세요.");
+                throw new InvalidDataException("파일이 없거나 크기가 다릅니다.\n"+key+"\n일본판 원본 ISO 또는 v0.93·v0.931 ISO로 시도하세요.");
             using(var f=File.OpenRead(input)) return Patch.ReadExactly(f,item.Size);
         }
         static void Verify(byte[] data,Record r,SHA256 sha){
             if(data.Length!=r.Size || !sha.ComputeHash(data).SequenceEqual(r.Hash))
-                throw new InvalidDataException("한글판 기준과 다른 파일이 있습니다.\n"+r.Key+"\n원본 ISO 또는 v0.93 ISO에서 다시 만드세요.");
+                throw new InvalidDataException("한글판 기준과 다른 파일이 있습니다.\n"+r.Key+"\n원본 ISO 또는 v0.93·v0.931 ISO에서 다시 만드세요.");
         }
         static void Progress(Action<int,string> report,int i,int lo,int hi,string step){
             if(i%32==0 || i==Count-1)report(lo+(i+1)*(hi-lo)/Count,step+"     "+(i+1).ToString("N0")+" / 2,244");
@@ -150,7 +150,7 @@ namespace PSOKR {
         public static void Check(string directory,Action<int,string> report){
             if(!Directory.Exists(directory))throw new DirectoryNotFoundException("게임 폴더를 지정하세요.");
             if(!DigestIfPresent(Path.Combine(directory,"pso_kr.xbe"),DataPriority.Result))
-                throw new InvalidDataException("이 폴더에서 v0.931 한글 본체를 찾지 못했습니다. 게임 폴더를 입력으로 지정해 새로 만드세요.");
+                throw new InvalidDataException("이 폴더에서 v0.932 한글 본체를 찾지 못했습니다. 게임 폴더를 입력으로 지정해 새로 만드세요.");
             CheckFolder(directory,new Layout(),report);
             report(100,"한글 게임 본체와 데이터 2,244개를 확인했습니다.");
         }

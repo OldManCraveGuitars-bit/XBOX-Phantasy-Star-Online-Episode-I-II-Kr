@@ -16,7 +16,7 @@ namespace PSOKR {
         readonly FileStream input;
         readonly long start;
         int nodeCount;
-        const string Error = "일본판 원본 또는 v0.93 한글판 Xbox ISO를 선택하세요.";
+        const string Error = "일본판 원본 또는 v0.93·v0.931 한글판 Xbox ISO를 선택하세요.";
         byte[] Read(uint sector,int count) {
             long off = start + sector*2048L;
             if(count<0 || off+count>input.Length) throw new InvalidDataException(Error);
