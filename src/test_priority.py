@@ -1,5 +1,5 @@
 """Check the local selector against all DVD filenames with Python and Unicorn.
-Usage: python test_priority.py path/to/PSO_KR0931_Data
+Usage: python test_priority.py path/to/PSO_KR094
 No files are changed. The actual game file loader is not called.
 """
 from pathlib import Path
@@ -16,6 +16,14 @@ def changed():
   k=blob().decode();x=n();f.read(32);z=blob()
   if z and k.startswith('dvd/'):D[k]=x
  assert len(D)==93
+ f=io.BytesIO(gzip.decompress((src/'npc.gz').read_bytes()))
+ count=n()
+ assert count==32
+ for _ in range(count):
+  key=f.read(f.read(1)[0]).decode('ascii')
+  f.read(64);blob()
+  D.setdefault(key,0)
+ assert not f.read() and len(D)==106
  return D
 import unicorn as uc
 from unicorn.x86_const import *

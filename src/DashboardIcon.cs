@@ -34,7 +34,7 @@ namespace PSOKR {
                 // Fixed layout of the verified 0x101 companion, including
                 // the original section flags, digest and XPR0 texture.
                 const int title=0xf10, image=0x57f000;
-                if(game==null || game.Length!=8223120 ||
+                if(game==null || (game.Length!=DataPriority.InputSize && game.Length!=DataPriority.PreviousSize) ||
                    Encoding.ASCII.GetString(game,Get(game,title+20)-Get(game,0x104),10)!="$$XTIMAGE\0" ||
                    Get(game,title+12)!=image || Get(game,title+16)!=IconSize ||
                    Get(game,image)!=0x30525058 || Get(game,image+4)!=IconSize)

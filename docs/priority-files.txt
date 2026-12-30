@@ -1,6 +1,6 @@
-v0.932에서 한글판 데이터를 먼저 읽는 파일 93개
+v0.94에서 게임 폴더 또는 ISO의 한글 데이터를 우선하는 경로 106개
 
-아래는 게임이 한글 데이터를 우선해서 읽도록 지정한 경로입니다. 제보자의 업데이트 폴더에서 확인한 파일 목록은 아닙니다. 파일을 삭제하거나 교체할 필요가 없습니다.
+업데이트 폴더의 파일을 지우거나 바꿀 필요가 없습니다. 같은 경로에 설치된 업데이트 변경은 게임에서 반영되지 않을 수 있습니다.
 
 dvd\ccconsole_j.xvm
 dvd\f128_player_ad.prs
@@ -13,9 +13,22 @@ dvd\f256_slot.prs
 dvd\f256_tag.prs
 dvd\f512_hunters.xvm
 dvd\f512_midashi.prs
+dvd\gsl_aancient01.gsl
+dvd\gsl_aancient02.gsl
+dvd\gsl_aancient03.gsl
+dvd\gsl_aboss03.gsl
+dvd\gsl_acave01.gsl
+dvd\gsl_acave02.gsl
+dvd\gsl_acave03.gsl
+dvd\gsl_aforest01.gsl
+dvd\gsl_aforest02.gsl
+dvd\gsl_amachine01.gsl
+dvd\gsl_amachine02.gsl
 dvd\gsl_ancient01.gsl
 dvd\gsl_ancient02.gsl
 dvd\gsl_ancient03.gsl
+dvd\gsl_aruins01.gsl
+dvd\gsl_aspace01.gsl
 dvd\gsl_boss03.gsl
 dvd\gsl_boss05.gsl
 dvd\gsl_boss06.gsl

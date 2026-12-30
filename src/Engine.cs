@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -16,7 +16,7 @@ namespace PSOKR {
         readonly FileStream input;
         readonly long start;
         int nodeCount;
-        const string Error = "일본판 원본 또는 v0.93·v0.931 한글판 Xbox ISO를 선택하세요.";
+        const string Error = "일본판 원본 또는 v0.93·v0.931·v0.932 한글판 Xbox ISO를 선택하세요.";
         byte[] Read(uint sector,int count) {
             long off = start + sector*2048L;
             if(count<0 || off+count>input.Length) throw new InvalidDataException(Error);
@@ -59,6 +59,10 @@ namespace PSOKR {
                 }
             }
         }
+        public bool IsPrevious(string key) {
+            Entry e;
+            return entries.TryGetValue(key,out e) && e.Length==DataPriority.PreviousSize;
+        }
         public byte[] Get(string key,int len) {
             Entry e;
             if(!entries.TryGetValue(key,out e) || e.Length!=len || e.Offset+len>input.Length)
@@ -86,7 +90,7 @@ namespace PSOKR {
             if(n<0 || n>64*1024*1024) throw new InvalidDataException(BadData);
             return ReadExactly(reader.BaseStream,n);
         }
-        static byte[] Apply(byte[] data,byte[] delta) {
+        internal static byte[] Apply(byte[] data,byte[] delta) {
             if(delta.Length==0) return data;
             using(var r=new BinaryReader(new MemoryStream(delta,false))) {
                 int n=r.ReadInt32();
@@ -108,7 +112,7 @@ namespace PSOKR {
         }
         static void Build(FileStream original, FileStream output, Action<int,string> report) {
             var disc=new Disc(original);
-            using(var sha=SHA256.Create())
+            using(var sha=new SHA256CryptoServiceProvider())
             using(var resource=Assembly.GetExecutingAssembly().GetManifestResourceStream("patch.gz"))
             using(var r=new BinaryReader(new GZipStream(resource,CompressionMode.Decompress))) {
                 if(Encoding.ASCII.GetString(r.ReadBytes(8))!="PSOKR931") throw new InvalidDataException(BadData);
@@ -137,7 +141,7 @@ namespace PSOKR {
                     if(!expected.SequenceEqual(sha.ComputeHash(data)))
                         throw new InvalidDataException("일본판 원본과 내용이 다릅니다. 원본 ISO의 해시를 확인하세요.\n"+name);
                     // Both outputs share the same executable derived from the verified disc.
-                    data=Apply(data,Blob(r));
+                    data=NpcMaps.Update(name,Apply(data,Blob(r)),sha);
                     if(name=="default.xbe") {
                         if(targetXbe!=null || !expectedXbe.SequenceEqual(sha.ComputeHash(data)))
                             throw new InvalidDataException(BadData);

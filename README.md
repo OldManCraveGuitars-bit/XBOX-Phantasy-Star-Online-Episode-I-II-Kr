@@ -1,4 +1,4 @@
-# 판타시스타 온라인 에피소드 I & II 한글패치 v0.932
+# 판타시스타 온라인 에피소드 I & II 한글패치 v0.94
 
 **Xbox 일본판** · Windows 64비트용 패처 · 에피소드 I & II
 
@@ -9,34 +9,36 @@
 >
 > **안드로이드에서는 [Insignia 원클릭](https://github.com/OldManCraveGuitars-bit/Insignia-One)으로 가입하고 로그인하는 것을 권장합니다.** 안내에 따라 가입한 뒤 내장 hakuX에서 로그인을 확인하세요.
 
-**[패처와 한국어 설명서 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.932/PSO-XBOX-KR-v0.932.zip)**　[EXE만 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.932/PSO-XBOX-KR-v0.932.exe)　[SHA-256](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.932/SHA256SUMS.txt)　[변경 기록](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases)
+**[패처와 한국어 설명서 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.94/PSO-XBOX-KR-v0.94.zip)**　[EXE만 받기](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.94/PSO-XBOX-KR-v0.94.exe)　[SHA-256](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.94/SHA256SUMS.txt)　[변경 기록](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases)
 
 **한글 표시 설정**　가입과 로그인을 마친 뒤 Xbox 시스템과 게임 언어를 **일본어(日本語 / Japanese)**로 설정하세요.
 
-## v0.932에서 달라진 점
+## v0.94에서 달라진 점
 
-기존 타이틀 업데이트 복원 후 일부 대사가 일본어로 돌아온다는 제보에 대응한 버전입니다. 한글패치가 바꾼 [93개 파일](docs/priority-files.txt)은 업데이트에 같은 경로의 파일이 있어도 현재 게임 폴더 또는 ISO에서 읽습니다. 대시보드 아이콘이 깨지는 문제에 대응해 시작 파일에도 원본 게임의 타이틀 이미지를 넣었습니다.
+v0.932에서 빠졌던 연구소 온·오프라인 대사, 리코의 기록, VR 구역 안내 등 **별도 맵 대본 10종**을 한글화했습니다. 대화 2,401개와 선택지 69묶음이 대상이며, 중복 문구도 포함합니다. 원문이 다른 180개는 몬스터 이름과 공격 방식에 맞춰 따로 번역했습니다.
 
-**세이브와 타이틀 업데이트, 다운로드 퀘스트를 지우지 마세요.** `TDATA`와 `UDATA`는 그대로 두세요. 이번 버전은 `pso_kr.xbe`도 변경되어 `default.xbe`만 교체하면 적용되지 않습니다.
+기존 타이틀 업데이트에 같은 이름의 파일이 있어도 [106개 경로](docs/priority-files.txt)는 현재 ISO나 게임 폴더에서 읽습니다. 오른쪽 스틱 카메라, 자동 추적과 대시보드 아이콘은 유지했습니다.
 
-같은 파일에 공식 업데이트가 적용한 변경은 반영되지 않을 수 있습니다. 문제가 생기면 이전 게임 폴더나 ISO로 돌아갈 수 있도록 기존 설치를 보관하세요.
+**기존 v0.932 한글 ISO 또는 게임 폴더를 바로 선택할 수 있습니다.** 게임을 저장하고 종료한 뒤 새 결과물 전체를 사용하세요. 세이브, 타이틀 업데이트, DLC와 **TDATA·UDATA는 그대로 두세요.** default.xbe만 교체하면 적용되지 않습니다.
 
-PC xemu에서 ISO와 가상 HDD 모두 한글 타이틀까지 확인했습니다. **실제 Xbox에서 제보된 대사와 아이콘 표시, 이번 버전의 온라인 플레이는 확인 전입니다.** [시험 환경과 결과](docs/data-test.md)
+같은 경로의 파일에 공식 업데이트가 적용한 변경은 반영되지 않을 수 있습니다. 이전 버전으로 돌아갈 수 있도록 기존 ISO나 게임 폴더를 보관하세요.
 
-| v0.932 · 가상 HDD에서 실행 | VR 탑 알파 · 기존 개발판에서 확인한 대화 |
+PC xemu에서 한글 타이틀까지 확인했습니다. **실기에서 제보된 NPC 장면과 이번 버전의 온라인 플레이는 아직 확인 전입니다.** [대사 검수와 시험 결과](docs/npc-test.md)
+
+| v0.94 · xemu ISO 부팅 | VR 탑 알파 · 기존 개발판에서 확인한 대화 |
 | :---: | :---: |
-| ![한글 타이틀](docs/screenshots/data-hdd.png) | ![제어탑에 대해 알려 주는 NPC](docs/screenshots/vr-alpha.png) |
+| ![한글 타이틀](docs/screenshots/npc-title.png) | ![제어탑에 대해 알려 주는 NPC](docs/screenshots/vr-alpha.png) |
 
 ## 빠른 설치
 
-1. 게임을 저장하고 완전히 종료하세요. Windows 64비트 PC에서 ZIP을 풀고 `PSO-XBOX-KR-v0.932.exe`를 실행하세요.
-2. 일본판 원본 ISO나 기존 v0.93·v0.931 한글 ISO 또는 게임 폴더를 선택하세요. Direct 1도 지원합니다.
+1. 게임을 저장하고 완전히 종료하세요. Windows 64비트 PC에서 ZIP을 풀고 `PSO-XBOX-KR-v0.94.exe`를 실행하세요.
+2. 일본판 원본 ISO나 기존 v0.93·v0.931·v0.932 한글 ISO 또는 게임 폴더를 선택하세요. Direct 1도 지원합니다.
 3. 여유 공간이 4GB 이상인 새 위치를 지정하고 **두 가지 모두 만들기**를 누르세요. 기존 게임을 보관하고 아래 두 결과 중 하나만 사용하세요.
 
 | 환경 | 실행 방법 |
 | --- | --- |
-| Xbox HDD에 풀어서 실행 | **`PSO_KR0932` 폴더 전체**를 새 위치에 복사하고 폴더 안의 `default.xbe`를 실행하세요. |
-| 하쿠X 또는 ISO 마운트 | **`PSO_KR-v0.932.iso`**를 직접 선택해 부팅하세요. 에뮬레이터의 이전 실행 상태는 복원하지 마세요. |
+| Xbox HDD에 풀어서 실행 | **`PSO_KR094` 폴더 전체**를 새 위치에 복사하고 폴더 안의 `default.xbe`를 실행하세요. |
+| 하쿠X 또는 ISO 마운트 | **`PSO_KR-v0.94.iso`**를 직접 선택해 부팅하세요. 에뮬레이터의 이전 실행 상태는 복원하지 마세요. |
 
 <details>
 <summary>패처 화면과 지원 원본 확인</summary>
@@ -49,12 +51,12 @@ PC xemu에서 ISO와 가상 HDD 모두 한글 타이틀까지 확인했습니다
 
 ## 설치 후 문제가 생겼다면
 
-이전에 일본어가 나온 장면에서 한글이 보이고 퀘스트 진행과 보상도 정상이면 추가 설정은 필요 없습니다. 업데이트와 겹치는 파일이 없는 환경에서는 v0.931과 같은 대사가 나올 수 있습니다.
+이전에 일본어가 나온 장면에서 한글이 보이고 퀘스트 진행과 보상도 정상이면 추가 설정은 필요 없습니다.
 
 | 증상 | 확인할 내용 |
 | --- | --- |
 | 게이머태그가 목록에 없습니다 | 게임을 실행할 기기나 hakuX에서 Xbox Live 로그인을 완료했는지 확인하세요. 안드로이드에서는 [Insignia 원클릭 사용법](https://github.com/OldManCraveGuitars-bit/Insignia-One)을 참고하세요. |
-| 시작부터 일본어가 나옵니다 | 시스템과 게임 언어를 일본어로 설정하고 v0.932 ISO 또는 새 게임 폴더를 선택했는지 확인하세요. 이전 실행 상태를 닫고 새로 부팅하세요. |
+| 시작부터 일본어가 나옵니다 | 시스템과 게임 언어를 일본어로 설정하고 v0.94 ISO 또는 새 게임 폴더를 선택했는지 확인하세요. 이전 실행 상태를 닫고 새로 부팅하세요. |
 | 예전 카메라나 번역이 그대로입니다 | 게임을 완전히 닫고 새 ISO 또는 새 게임 폴더에서 실행하세요. 이전 버전의 실행 상태를 복원하면 이전 코드가 실행됩니다. |
 | 업데이트 요구가 반복됩니다 | 새 ISO에서 재현되는지 확인하세요. 온라인 서비스에서 요구하는 공식 업데이트는 한글패치와 별개입니다. |
 | 930번이 목록에 없습니다 | 보유 중인 다운로드 퀘스트는 오프라인 길드에서 확인하세요. 패치에 DLC 데이터는 들어 있지 않습니다. |
@@ -63,6 +65,16 @@ PC xemu에서 ISO와 가상 HDD 모두 한글 타이틀까지 확인했습니다
 | 일부 온라인 의뢰만 원문입니다 | 서버가 보낸 문구와 번역표의 내용이 다를 수 있습니다. 퀘스트 이름과 해당 화면을 알려 주세요. |
 | HDD에서 시작되지 않습니다 | 게임 폴더 전체를 새 위치에 복사했는지 확인하세요. 그 안의 default.xbe와 pso_kr.xbe가 모두 필요합니다. 대시보드 이름, 실행 경로와 마지막 화면을 알려 주세요. |
 | PC xemu에서 디스크가 인식되지 않습니다 | ISO를 영문 경로에 두고 다시 선택하세요. |
+
+### 실기에서 일본어가 남을 때
+
+정상적으로 한글이 나오면 검사기를 사용할 필요가 없습니다.
+
+1. 실기의 `E:\TDATA\4D53004A\$u\dvd` 폴더를 하위 폴더까지 PC에 복사하세요. 이미 백업했다면 그 폴더를 사용하세요.
+2. [Windows용 업데이트 검사기 ZIP](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/releases/download/v0.94/PSO-TDATA-Check.zip)을 풀고 PSO-TDATA-Check.exe를 실행하세요. 검사기 창에 **실기 업데이트에서 복사한 dvd 폴더**를 끌어 놓으세요.
+3. **결과 복사**를 누르고 [이슈](https://github.com/OldManCraveGuitars-bit/XBOX-Phantasy-Star-Online-Episode-I-II-Kr/issues)에 붙여 넣어 주세요. 대사가 보이는 사진, 장소나 퀘스트명, 난이도, 온라인 여부, 실행 방식도 알려 주세요. 계정 정보는 가리고 게임 파일과 세이브는 첨부하지 마세요.
+
+검사기는 백업을 읽기만 합니다. 일본판과 일치하는 파일이 있어도 실제로 해당 파일을 읽었는지는 결과만으로 알 수 없습니다. **파일을 지우지 마세요.**
 
 ## 오른쪽 아날로그 카메라
 
@@ -79,7 +91,7 @@ PC xemu에서 ISO와 가상 HDD 모두 한글 타이틀까지 확인했습니다
 
 | 구분 | 한글화 내용 |
 | --- | --- |
-| 본편 | 타이틀, 메뉴, 아이템, 안내문, NPC 대사, 선택지 및 퀘스트 대본 54개 |
+| 본편 | 타이틀, 메뉴, 아이템, 안내문, NPC 대사와 선택지, 맵·퀘스트 대본 64종 |
 | 화면 구성 | 반각 띄어쓰기, 안내창 여백, 게임 모드와 옵션 도움말 줄바꿈, 상태창 문자와 숫자 가독성 조정 |
 | 영상 | 오프닝, 노래 및 엔딩에 재생 중 한글 자막 표시. 엔딩 자막은 화면 하단에 배치하고 영상과 음원은 재인코딩하지 않음 |
 | 온라인 및 DLC | 퀘스트 제목과 카테고리, 오른쪽 요약 269개 항목. 표기 차이 857종과 총독부 의뢰 1-1부터 8-3까지 33개 지원 |
@@ -90,7 +102,7 @@ PC xemu에서 ISO와 가상 HDD 모두 한글 타이틀까지 확인했습니다
 
 일부 서버 전용 의뢰 설명은 지역과 목표를 중심으로 요약했습니다. 일부 대사는 기계 번역 초안과 다른 판본을 참고했습니다. 서버 전용 퀘스트의 모든 분기를 확인하지 못했으며, 미등록 문구나 서버에서 변경한 대사에는 영어·일본어가 남을 수 있습니다.
 
-[v0.932 검증 결과](docs/data-test.md) · [이전 버전 검증 기록](docs/verification.md) · [파일별 해시](docs/hashes.txt) · [빌드 방법](src/README.md)
+[v0.94 검증 결과](docs/npc-test.md) · [v0.932 업데이트 시험](docs/data-test.md) · [이전 버전 검증 기록](docs/verification.md) · [파일별 해시](docs/hashes.txt) · [빌드 방법](src/README.md)
 
 ## 게임 화면
 
