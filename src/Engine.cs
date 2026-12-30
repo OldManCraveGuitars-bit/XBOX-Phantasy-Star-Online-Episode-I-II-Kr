@@ -112,10 +112,14 @@ namespace PSOKR {
             using(var resource=Assembly.GetExecutingAssembly().GetManifestResourceStream("patch.gz"))
             using(var r=new BinaryReader(new GZipStream(resource,CompressionMode.Decompress))) {
                 if(Encoding.ASCII.GetString(r.ReadBytes(8))!="PSOKR931") throw new InvalidDataException(BadData);
-                var expectedIso=r.ReadBytes(32);
+                // The base resource describes v0.931 before the icon is attached.
+                var baseHash=BitConverter.ToString(r.ReadBytes(32)).Replace("-","").ToLowerInvariant();
+                if(baseHash!="28a71dd79d33eec2ea9e8ef7cee11d2e9c2d314655626a01136e9bdb6c595120")
+                    throw new InvalidDataException(BadData);
                 var expectedXbe=r.ReadBytes(32);
                 byte[] targetXbe=null;
                 var header=Blob(r);
+                DashboardIcon.UpdateDirectory(header);
                 output.Write(header,0,header.Length);
                 int count=r.ReadInt32();
                 if(count!=2243) throw new InvalidDataException(BadData);
@@ -142,14 +146,14 @@ namespace PSOKR {
                     output.Write(Zero,0,(-data.Length)&2047);
                 }
                 // The last record contains our stand-alone disc launcher.
-                var launcher=Blob(r);
-                if(launcher.Length!=20480 || r.BaseStream.ReadByte()!=-1) throw new InvalidDataException(BadData);
+                var launcher=DashboardIcon.Attach(Blob(r),targetXbe);
+                if(launcher.Length!=DashboardIcon.FileSize || r.BaseStream.ReadByte()!=-1) throw new InvalidDataException(BadData);
                 output.Write(launcher,0,launcher.Length);
                 output.Write(Zero,0,(-launcher.Length)&2047);
                 output.Write(Zero,0,(int)(-output.Position&65535L));
                 output.Flush(true); output.Position=0;
                 report(91,"완성된 ISO의 SHA-256을 확인하고 있습니다.");
-                if(targetXbe==null || !expectedIso.SequenceEqual(sha.ComputeHash(output)))
+                if(targetXbe==null || BitConverter.ToString(sha.ComputeHash(output)).Replace("-","").ToLowerInvariant()!=Direct.DirectSha)
                     throw new InvalidDataException("결과 해시가 일치하지 않아 저장을 중단했습니다.");
 
             }

@@ -6,8 +6,8 @@ using System.Windows.Forms;
 using System.Reflection;
 [assembly:AssemblyTitle("판타시스타 온라인 에피소드 I & II 한글패치")]
 [assembly:AssemblyProduct("PSO Xbox KR")]
-[assembly:AssemblyVersion("0.931.0.0")]
-[assembly:AssemblyFileVersion("0.931.0.0")]
+[assembly:AssemblyVersion("0.931.1.0")]
+[assembly:AssemblyFileVersion("0.931.1.0")]
 namespace PSOKR {
     sealed class Window : Form {
         static readonly Color Ink=Color.FromArgb(16,36,59), Muted=Color.FromArgb(61,85,109),
@@ -52,11 +52,11 @@ namespace PSOKR {
             var head=new Panel{Bounds=new Rectangle(0,0,736,95),BackColor=Ink};Controls.Add(head);
             head.Controls.Add(LabelAt("XBOX     /     EPISODE  I  &  II",29,10,430,24,13,Mint,true));
             head.Controls.Add(LabelAt("판타시스타 온라인 한글패치",26,32,495,49,30,Color.White,true));
-            head.Controls.Add(LabelAt(Direct.Version,624,37,100,39,18,Mint,true));
+            head.Controls.Add(LabelAt(Direct.Version,581,37,148,39,18,Mint,true));
             var notice=LabelAt("      Xbox 시스템과 게임 언어를 일본어로 설정하세요.   기존 세이브와 업데이트는 보존하세요.",0,95,736,44,15,Ink,true);
             notice.BackColor=Mint;
             LabelAt("01   입력",29,155,130,25,15,Ink,true);
-            LabelAt("일본판 원본 ISO 또는 v0.93 한글 ISO·게임 폴더 (Direct 1 포함)",154,155,560,25,14,Muted);
+            LabelAt("일본판 원본 ISO 또는 v0.93·v0.931 한글 ISO 및 게임 폴더 (Direct 1 포함)",154,155,560,25,14,Muted);
             source=Field(189,454);
             ButtonAt("ISO 선택",495,185,100,35,delegate{
                 using(var d=new OpenFileDialog{Filter="Xbox ISO (*.iso)|*.iso",Title="일본판 원본 또는 v0.93 한글판 ISO"}){
@@ -74,11 +74,11 @@ namespace PSOKR {
             var help=new Panel{Bounds=new Rectangle(30,321,676,83),BackColor=Color.FromArgb(232,241,250)};
             Controls.Add(help);
             help.Controls.Add(LabelAt("HDD 실행",16,9,112,28,14,Blue,true));
-            help.Controls.Add(LabelAt("PSO_KR0931 폴더 전체를 복사하고 그 안의 default.xbe를 실행하세요.",132,9,535,28,14,Ink));
+            help.Controls.Add(LabelAt("PSO_KR0931_Icon 폴더를 복사하고 그 안의 default.xbe를 실행하세요.",132,9,535,28,14,Ink));
             help.Controls.Add(LabelAt("ISO 실행",16,43,112,28,14,Blue,true));
-            help.Controls.Add(LabelAt("PSO_KR-v0.931.iso를 선택하세요. 기존 업데이트는 그대로 두세요.",132,43,535,28,14,Ink));
+            help.Controls.Add(LabelAt("PSO_KR-v0.931-Icon.iso를 선택하세요. 기존 업데이트는 그대로 두세요.",132,43,535,28,14,Ink));
             progress=new ProgressBar{Bounds=new Rectangle(30,422,676,9)};Controls.Add(progress);
-            status=LabelAt("실제 Xbox에서의 부팅은 아직 확인 전입니다.\n게임을 플레이하려면 Xbox Live 가입 및 로그인이 필요합니다.",30,445,470,65,14,Muted);
+            status=LabelAt("게임 본체에서 대시보드 아이콘을 가져옵니다.\n게임을 플레이하려면 Xbox Live 가입 및 로그인이 필요합니다.",30,445,470,65,14,Muted);
             go=ButtonAt("두 가지 모두 만들기",518,452,188,52,Start,true);
             FormClosing+=delegate(object s,FormClosingEventArgs e){if(busy&&e.CloseReason==CloseReason.UserClosing)e.Cancel=true;};
         }

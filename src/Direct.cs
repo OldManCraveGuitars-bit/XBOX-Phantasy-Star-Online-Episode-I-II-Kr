@@ -1,4 +1,4 @@
-// v0.931 ISO and HDD output, including upgrades from verified v0.93 game data.
+// v0.931 Icon ISO and HDD output, including upgrades from verified v0.93 game data.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,11 +10,11 @@ using System.Text;
 
 namespace PSOKR {
     static class Direct {
-        public const string Version = "v0.931";
-        public const string Folder = "PSO_KR0931";
-        public const string DiscName = "PSO_KR-v0.931.iso";
-        public const string Output = "PSO-KR-v0.931";
-        internal const string DirectSha = "28a71dd79d33eec2ea9e8ef7cee11d2e9c2d314655626a01136e9bdb6c595120";
+        public const string Version = "v0.931 Icon";
+        public const string Folder = "PSO_KR0931_Icon";
+        public const string DiscName = "PSO_KR-v0.931-Icon.iso";
+        public const string Output = "PSO-KR-v0.931-Icon";
+        internal const string DirectSha = "acd42a47c2d49745e597e81efd6922cc6185a960cd8fdf7e375f3359cef11aa7";
         const string GameSha = "488c76b22d6a521bd479f061b7aef500f7131bbd420103f8b9f05bc2c77b1572";
         const int Sector = 2048, Count = 2244;
         static readonly byte[] Zeros = new byte[Sector];
@@ -24,7 +24,7 @@ namespace PSOKR {
             internal byte[] Hash;
         }
         sealed class Layout {
-            internal readonly byte[] Header, Launcher;
+            internal readonly byte[] Header, Template;
             internal readonly List<Record> Items = new List<Record>();
             internal Layout() {
                 var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -43,9 +43,14 @@ namespace PSOKR {
                         next+=(item.Size+Sector-1)/Sector;
                         Items.Add(item);
                     }
-                    Launcher=Patch.ReadExactly(data,20480);
+                    Template=Patch.ReadExactly(data,DashboardIcon.TemplateSize);
                     if(next!=936874 || data.ReadByte()!=-1 || !names.Contains("pso_kr.xbe") ||
-                       Items[Count-1].Key!="default.xbe" || Items[Count-1].Start!=936864 || Items[Count-1].Size!=Launcher.Length)throw new InvalidDataException("파일 목록 길이 오류");
+                       Items[Count-1].Key!="default.xbe" || Items[Count-1].Start!=936864 || Items[Count-1].Size!=Template.Length)throw new InvalidDataException("파일 목록 길이 오류");
+                    DashboardIcon.UpdateDirectory(Header);
+                    var updated=Items[Count-1];
+                    updated.Size=DashboardIcon.FileSize;
+                    for(int j=0;j<updated.Hash.Length;j++)
+                        updated.Hash[j]=Convert.ToByte(DashboardIcon.FileHash.Substring(2*j,2),16);
                 }
             }
         }
@@ -59,7 +64,7 @@ namespace PSOKR {
                 var path=Path.Combine(source,name);
                 if(File.Exists(path) && new FileInfo(path).Length==8223120 && Digest(path,GameSha))return name;
             }
-            throw new InvalidDataException("v0.93 한글 게임 본체를 찾지 못했습니다.\n게임 폴더의 pso_kr.xbe 또는 default.xbe가 필요합니다.\n일본판 원본 ISO나 v0.93 ISO로 다시 시도하세요.");
+            throw new InvalidDataException("v0.93 계열 한글 게임 본체를 찾지 못했습니다.\n게임 폴더의 pso_kr.xbe 또는 default.xbe가 필요합니다.\n일본판 원본 ISO나 v0.93 ISO로 다시 시도하세요.");
         }
         static byte[] FromFolder(string directory,string key,Record item){
             string input=Path.Combine(directory,key);
@@ -82,12 +87,15 @@ namespace PSOKR {
             using(var output=new FileStream(iso,FileMode.CreateNew,FileAccess.Write,FileShare.None,1<<20)) {
                 var disc=folder?null:new Disc(from);
                 if(!folder)main=from.Length==1918763008L ? "pso_kr.xbe":"default.xbe";
+                byte[] launcher=null;
                 output.Write(layout.Header,0,layout.Header.Length);
                 for(int i=0;i<Count;i++){
                     var r=layout.Items[i];
                     string key=r.Key=="pso_kr.xbe"?main:r.Key;
-                    var bytes=r.Key=="default.xbe" ? layout.Launcher : (folder ? FromFolder(source,key,r) : disc.Get(key,r.Size));
+                    var bytes=r.Key=="default.xbe" ? launcher : (folder ? FromFolder(source,key,r) : disc.Get(key,r.Size));
+                    if(bytes==null)throw new InvalidDataException("시작 파일 생성 순서 오류");
                     Verify(bytes,r,sha);
+                    if(r.Key=="pso_kr.xbe")launcher=DashboardIcon.Attach(layout.Template,bytes);
                     if(output.Position!=r.Start*(long)Sector)throw new InvalidDataException("파일 위치 오류");
                     output.Write(bytes,0,bytes.Length);
                     output.Write(Zeros,0,(-bytes.Length)&2047);
@@ -145,7 +153,7 @@ namespace PSOKR {
             var parent=Path.GetDirectoryName(destination);
             bool folder=Directory.Exists(source);
             if(!folder && (!File.Exists(source) || !source.EndsWith(".iso",StringComparison.OrdinalIgnoreCase)))
-                throw new IOException("일본판 원본 ISO, v0.93 ISO 또는 v0.93 게임 폴더를 선택하세요.");
+                throw new IOException("일본판 원본 ISO, v0.93 또는 v0.931 한글 ISO나 게임 폴더를 선택하세요.");
             if(!Directory.Exists(parent) || Directory.Exists(destination) || File.Exists(destination))
                 throw new IOException("새 폴더를 만들 수 없습니다. 다른 저장 위치를 선택하세요.\n"+destination);
             if(folder && (destination+"\\").StartsWith(source.TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase))
